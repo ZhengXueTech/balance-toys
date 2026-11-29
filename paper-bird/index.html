@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>摺紙平衡鳥｜步驟動畫</title>
+<style>
+:root{--bg:#f5f3ec;--ink:#1f2d25;--muted:#5e6b63;--accent:#d9542b;--card:#fff;--line:#d6ddd5}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{max-width:1000px;margin:auto;padding:22px 18px 4px}
+h1{font-size:27px;margin:0 0 6px;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:15px;line-height:1.6}
+main{max-width:1000px;margin:auto;padding:0 14px 40px}
+.card{background:var(--card);border-radius:18px;box-shadow:0 1px 3px rgba(0,0,0,.07);padding:18px;margin-top:16px}
+h2{font-size:20px;margin:0 0 10px}
+.stage{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}
+@media(max-width:780px){.stage{grid-template-columns:1fr}}
+.view{position:relative}
+svg.fig{width:100%;height:auto;display:block;border-radius:14px;background:#e9efe5}
+#fold3d{width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#e9efe5;cursor:grab}
+#fold3d canvas{display:block}
+#cap3d{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(217,84,43,.92);color:#fff;font-size:15px;padding:5px 12px;border-radius:20px;white-space:nowrap;pointer-events:none}
+.viewbtn{position:absolute;right:10px;top:10px;font-size:13px;padding:5px 10px;background:rgba(255,255,255,.9)}
+.hint3d{position:absolute;right:12px;bottom:-22px;font-size:12px;color:var(--muted)}
+.badge{position:absolute;left:10px;top:10px;background:rgba(31,45,37,.82);color:#fff;font-size:13px;padding:4px 10px;border-radius:20px}
+.stepno{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.12em}
+.steptitle{font-size:23px;font-weight:700;margin:4px 0 10px}
+.steptext{font-size:16.5px;line-height:1.75}
+.tip{background:#fff6dc;border-left:4px solid #eeb032;padding:9px 11px;border-radius:8px;font-size:14.5px;margin-top:12px;line-height:1.65}
+.tip:empty{display:none}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{font:inherit;font-size:15px;padding:9px 15px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:#9fb0a3}
+button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.dot{width:30px;height:30px;border-radius:50%;padding:0;font-size:13px;display:grid;place-items:center}
+.dot.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.dot.done{background:#e3eee0}
+.legend{font-size:13px;color:var(--muted);margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px;border:1px solid #2f6b3a}
+.ln{display:inline-block;width:22px;border-top:2px dashed var(--accent);vertical-align:3px;margin-right:5px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.seg button{border:0;border-radius:0;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+label.chk{display:inline-flex;gap:6px;align-items:center;font-size:15px;cursor:pointer}
+.status{font-size:18px;font-weight:700;margin-top:12px;min-height:28px}
+.ok{color:#2c7a3f}.warn{color:#b7791f}.bad{color:#c0392b}
+.explain{font-size:15.5px;line-height:1.75;color:#33433a}
+.materials{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;line-height:1.6}
+.materials div{background:#f2f5ef;border-radius:10px;padding:8px 12px}
+footer{max-width:1000px;margin:auto;padding:0 18px 30px;font-size:13px;color:var(--muted);line-height:1.7}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>摺紙平衡鳥：一張紙條摺出會站的鳥</h1>
+  <div class="sub">不剪、不黏，約 5 分鐘。按「播放這一步」看摺法動畫，最後到下方做平衡實驗。</div>
+</header>
+<main>
+  <section class="card">
+    <div class="materials">
+      <div><b>紙條</b>：A4 影印紙沿長邊裁四條（約 5.2 × 29.7 cm），或 6 × 29 cm</div>
+      <div><b>工具</b>：尺 1 把（壓摺痕用）</div>
+      <div><b>實驗</b>：迴紋針 2 支</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="stage">
+      <div class="view">
+        <div id="fold3d" aria-label="摺紙步驟立體動畫"></div><div id="cap3d"></div><button id="resetView" class="viewbtn">↺ 回到預設視角</button><div class="hint3d">拖曳可旋轉、滾輪或雙指可縮放</div>
+        <div class="badge" id="badge">正面</div>
+      </div>
+      <div>
+        <div class="stepno" id="stepno">STEP 0</div>
+        <div class="steptitle" id="steptitle"></div>
+        <div class="steptext" id="steptext"></div>
+        <div class="tip" id="steptip"></div>
+        <div class="controls">
+          <button id="prev">◀ 上一步</button>
+          <button id="play" class="primary">▶ 播放這一步</button>
+          <button id="next">下一步 ▶</button>
+        </div>
+        <div class="controls">
+          <button id="auto">⏵ 從頭自動播放</button>
+          <label class="chk"><input type="checkbox" id="slow"> 慢速</label>
+        </div>
+        <div class="dots" id="dots"></div>
+        <div class="legend">
+          <span><span class="sw" style="background:#f6f3ea;border:1px solid #bbb"></span>白色＝紙的空白正面</span>
+          <span><span class="sw" style="background:#8fc0e6"></span>藍色＝印刷的背面</span>
+          <span><span class="ln"></span>這一步的摺線</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="lab">
+    <h2>平衡實驗：為什麼翅膀要往下？</h2>
+    <div class="stage">
+      <div class="view">
+        <svg id="bal" class="fig" viewBox="-20 -14 40 30" aria-label="平衡鳥正面示意"></svg>
+        <div class="badge">從正面看</div>
+      </div>
+      <div>
+        <div class="explain">鳥嘴頂在指尖上，<b>指尖就是支點</b>。紅點是整隻鳥的<b>重心</b>。重心在支點<b>正下方</b>，推一下會自己晃回來；重心跑到支點上方，鳥就會翻倒。</div>
+        <div class="row"><span>翅膀：</span>
+          <div class="seg" id="wingSeg">
+            <button data-a="38" class="on">往下</button>
+            <button data-a="0">攤平</button>
+            <button data-a="-25">往上</button>
+          </div>
+        </div>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="clipR"> 右翼尖夾 1 支迴紋針</label>
+          <label class="chk"><input type="checkbox" id="clipL"> 左翼尖夾 1 支迴紋針</label>
+        </div>
+        <div class="row">
+          <button id="push">👉 推一下</button>
+          <button id="reset">重來</button>
+        </div>
+        <div class="status" id="status"></div>
+        <div class="tip" id="labtip">試試看：只夾右邊，鳥往哪邊歪？再夾左邊，會不會回正？</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  摺法來源：<a href="https://www.facebook.com/reel/769101768858231" target="_blank" rel="noopener">樹林文林公共托育中心暨親子館</a>、<a href="https://www.youtube.com/watch?v=ynEJaEbWGYs" target="_blank" rel="noopener">折纸 origami</a> 的影片。本頁動畫為教學用自製示意，詳細手法請以原影片為準。<br>
+  新北市立中正國中 科技中心 · 學思創客
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ========== 摺紙引擎（平面摺疊） ========== */
+const FRONT='#6dbb73', BACK='#f1e3ad', EDGE='#2f6b3a', RED='#d9542b';
+const NS='http://www.w3.org/2000/svg';
+const norm=v=>{const l=Math.hypot(v[0],v[1]);return [v[0]/l,v[1]/l]};
+const cross=(d,a,p)=>d[0]*(p[1]-a[1])-d[1]*(p[0]-a[0]);
+function clip(pts,a,d,sg){
+  const out=[];
+  for(let i=0;i<pts.length;i++){
+    const P=pts[i],Q=pts[(i+1)%pts.length];
+    const cp=sg*cross(d,a,P),cq=sg*cross(d,a,Q);
+    if(cp>=-1e-9)out.push(P);
+    if((cp>1e-9&&cq<-1e-9)||(cp<-1e-9&&cq>1e-9)){const t=cp/(cp-cq);out.push([P[0]+(Q[0]-P[0])*t,P[1]+(Q[1]-P[1])*t]);}
+  }
+  return out;
+}
+function cx(p){return p.pts.reduce((s,q)=>s+q[0],0)/p.pts.length}
+function area(p){let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1]}return Math.abs(s/2)}
+function centroid(polys){let sx=0,sy=0,sa=0;for(const P of polys){const A=area(P.pts);let cx=0,cy=0;P.pts.forEach(q=>{cx+=q[0];cy+=q[1]});cx/=P.pts.length;cy/=P.pts.length;sx+=cx*A;sy+=cy*A;sa+=A}return [sx/sa,sy/sa]}
+function reflect(p,a,d){const vx=p[0]-a[0],vy=p[1]-a[1],k=vx*d[0]+vy*d[1];return [a[0]+2*k*d[0]-vx,a[1]+2*k*d[1]-vy]}
+function proj(p,a,d,c){const vx=p[0]-a[0],vy=p[1]-a[1],k=vx*d[0]+vy*d[1];const px=vx-k*d[0],py=vy-k*d[1];return [a[0]+k*d[0]+c*px,a[1]+k*d[1]+c*py]}
+
+function doStep(state,folds){
+  if(folds==='rot180'){ // 在桌上轉半圈（不翻面）
+    const f={a:[0,1.5],d:[1,0],rot:true};
+    const after=state.map(p=>({pal:p.pal,pts:p.pts.map(q=>[-q[0],3-q[1]]),side:p.side,z:p.z,tag:p.tag.replace(/R$/,'#').replace(/L$/,'R').replace(/#$/,'L')}));
+    return {before:state,base:[],parts:[{f,flap:state}],after};
+  }
+  if(folds==='flipV'){
+    const f={a:[0,1.5],d:[1,0],flip:true};
+    const after=state.map(p=>({pal:p.pal,pts:p.pts.map(q=>[q[0],3-q[1]]),side:p.side^1,z:-p.z,tag:p.tag}));
+    return {before:state,base:[],parts:[{f,flap:state}],after};
+  }
+  if(folds==='flip'){
+    const f={a:[0,0],d:[0,1],flip:true};
+    const after=state.map(p=>({pal:p.pal,pts:p.pts.map(q=>[-q[0],q[1]]),side:p.side^1,z:-p.z,tag:p.tag.replace(/R$/,'#').replace(/L$/,'R').replace(/#$/,'L')}));
+    return {before:state,base:[],parts:[{f,flap:state}],after};
+  }
+  let base=state;const parts=[];
+  for(const f0 of folds){
+    const f={...f0,d:norm(f0.d)};
+    const sg=Math.sign(cross(f.d,f.a,f.s));
+    const stay=[],flap=[];
+    for(const p of base){
+      if((f.only&&p.tag!==f.only)||(f.where&&!f.where(p))){stay.push(p);continue}
+      const A=clip(p.pts,f.a,f.d,-sg),B=clip(p.pts,f.a,f.d,sg);
+      if(A.length>2&&area(A)>1e-5)stay.push({...p,pts:A});
+      if(B.length>2&&area(B)>1e-5)flap.push({...p,pts:B});
+    }
+    parts.push({f,flap});base=stay;
+  }
+  const allZ=[...base,...parts.flatMap(x=>x.flap)].map(p=>p.z);
+  const maxZ=Math.max(...allZ),minZ=Math.min(...allZ);
+  const after=[...base];
+  for(const {f,flap} of parts){
+    const hi=Math.max(...flap.map(p=>p.z)),lo=Math.min(...flap.map(p=>p.z));
+    for(const p of flap)after.push({pal:p.pal,pts:p.pts.map(q=>reflect(q,f.a,f.d)),side:p.side^1,z:f.under?minZ-1-(p.z-lo):maxZ+1+(hi-p.z),tag:f.newTag||p.tag});
+  }
+  if(folds.some(f=>f.splitX)){
+    const out=[];for(const p of after)for(const sg of [1,-1]){const q=clip(p.pts,[0,0],[0,1],sg);if(q.length>2&&area(q)>1e-5)out.push({...p,pts:q})}
+    after.length=0;out.forEach(p=>after.push(p));
+  }
+  if(parts.some(x=>x.f.reverse)){
+    const n=base.length;
+    after.forEach((p,i)=>{p.z=i<n?(p.pal?-1:0):(p.pal?-0.7:-0.3)});
+  }
+  return {before:state,base,parts,after};
+}
+
+/* ========== 步驟定義 ========== */
+const s30=[Math.cos(Math.PI/6),Math.sin(Math.PI/6)], s15=[Math.cos(Math.PI/12),-Math.sin(Math.PI/12)];
+const STEPS=[
+ {title:'準備一條長紙條',text:'A4 影印紙沿長邊裁成四條，每條約 5.2 × 29.7 公分，一張 A4 夠 4 個人用。動畫用 6 × 29 公分示範。',tip:'紙太軟摺出來的鳥會垂，影印紙（80 磅）剛好。'},
+ {title:'長邊對摺',text:'把紙條沿長邊對摺成一半寬，用尺壓緊摺痕。對摺的那條邊（摺邊）在上面，開口在下面。',tip:'動畫的顏色跟真的紙一樣：白色是空白的正面、藍色是印刷的背面。白面摺在裡面，對摺後外面看到的是印刷面。',folds:[{a:[0,0],d:[1,0],s:[0,-2]}]},
+ {title:'左右對摺，壓出中心線',text:'把對摺好的長條再左右對摺（短邊對短邊），在正中間壓出一條直的摺痕。',tip:'這條中心線是等一下斜摺的起點，壓清楚一點。',folds:[{a:[0,0],d:[0,1],s:[8,1.5],newTag:'half'}]},
+ {title:'打開，回到長條',text:'把剛剛的左右對摺打開，回到對摺的長紙條，中間多了一條直摺痕。',tip:'',folds:[{a:[0,0],d:[0,1],s:[-8,1.5],only:'half',newTag:'none'}]},
+ {title:'右半邊斜斜往上摺（壓摺痕）',text:'從中心線和下面開口邊相交的那一點，沿 45° 斜線把右半邊往上摺，變成 L 形，壓出摺痕。',tip:'摺線從下緣中點開始，斜到上面的摺邊。',folds:[{a:[0,3],d:[1,-1],s:[10,1.5],newTag:'legR'}]},
+ {title:'左半邊也往上摺（壓摺痕）',text:'左半邊也沿 45° 往上摺，兩條腿朝上並排，下面變成尖尖的。壓出摺痕。',tip:'這兩步只是先把兩條斜摺痕壓出來。',folds:[{a:[0,3],d:[-1,-1],s:[-10,1.5],newTag:'legL'}]},
+ {title:'打開斜摺',text:'把兩邊斜摺打開，回到一條對摺的長紙條。',tip:'前面這幾步都只是在壓摺痕。',folds:[{a:[0,3],d:[1,-1],s:[1.5,-10],only:'legR',newTag:'none'},{a:[0,3],d:[-1,-1],s:[-1.5,-10],only:'legL',newTag:'none'}]},
+ {title:'整條展開',text:'連長邊的對摺也打開，整條紙攤平。紙上看得到一條中線，和中間一個 X 形的斜摺痕。',tip:'接下來就「依照摺痕」把紙壓回去。',folds:[{a:[0,0],d:[1,0],s:[0,1.5],where:p=>p.pal===0,splitX:true}],marks:'all'},
+ {title:'右半邊：沿紅線往內摺，立起來再往上壓',text:'按住左半邊不動。沿著紅線（右半邊的中線，加上中間兩條斜摺痕）往內摺，右半邊的上下兩半夾在一起、<b>垂直立起來</b>；接著把立起來的這片轉向上方，最後往上<b>壓平</b>，變成 L 形，轉角在下面。',tip:'這是一個連續動作：往內摺 → 立起來 → 往上壓平。左半邊這時還是攤開的。',seq:[[{a:[0,0],d:[1,0],s:[5,-1.5],where:p=>cx(p)>0}],[{a:[0,3],d:[1,-1],s:[10,1.5],where:p=>cx(p)>0,newTag:'legR'}]],marks:'left',fin:1},
+ {title:'左半邊：沿紅線往內摺，立起來再往上壓',text:'左半邊也一樣：沿紅線往內摺，垂直立起來，轉向上方後往上壓平，和右半邊並排。尖端在下面，兩條腿朝上。',tip:'',seq:[[{a:[0,0],d:[1,0],s:[-5,-1.5],where:p=>cx(p)<0}],[{a:[0,3],d:[-1,-1],s:[-10,1.5],where:p=>cx(p)<0,newTag:'legL'}]],marks:'lefthint',fin:-1},
+ {title:'兩三角邊向中間摺',text:'鳥頭（尖尖的那一端）兩側的斜邊，各自往中線摺。摺線從尖端一路斜到腿的外緣，所以腿靠近鳥頭的外側那一角也會一起摺進來，鳥頭變得又尖又長。',tip:'兩邊摺的角度要一樣，斜邊要剛好貼齊中線。',folds:'kite'},
+ {title:'轉方向：鳥頭朝上',text:'整張紙在桌上轉半圈（不翻面），讓鳥頭朝上、兩條腿朝下。',tip:'這一步只是轉方向，紙的正反面不變。',folds:'rot180'},
+ {title:'兩條腿往上翻成翅膀',text:'把腿往外翻，讓腿上的<b>紅線</b>（橫的那條邊）剛好壓到<b>藍線</b>（鳥頭摺進來的斜邊）上，壓出來的摺痕就是<b>黑虛線</b>。兩邊都翻，翅膀會往上翹成 V 字，鳥頭在中間；原本被腿蓋住的那塊三角形會露出來。',tip:'動畫一開始會標出：<span style="color:#e0261b">紅線</span>＝腿上橫的邊、<span style="color:#1f5fe0">藍線</span>＝鳥頭摺進來的斜邊、<b>黑虛線</b>＝摺線。兩邊翻的角度要一樣，鳥才不會歪。',folds:[{a:[0,4.0],d:[Math.cos(0.4337),Math.sin(0.4337)],s:[1.5,12],only:'legR',newTag:'wingR'},{a:[0,4.0],d:[-Math.cos(0.4337),Math.sin(0.4337)],s:[-1.5,12],only:'legL',newTag:'wingL'}],guide:true}, // [FIX 16] 照老師標示：把紅線（橫的）壓到藍線（22.5° 斜邊）上，摺線是兩線的角平分線＝黑虛線（約 33.75°），翅膀往上翹成 V 字
+ {title:'確認形狀',text:'可以把鳥拿起來翻到背面看看，確認兩邊翅膀對稱、交接處沒有鬆開；看完<b>翻回正面</b>，下一步在這一面摺。',tip:'這一步不摺紙，只是檢查。',folds:'none'},
+ {title:'沿對角黑線把翅膀對摺',text:'每一邊翅膀都沿著<b>對角的黑線</b>（從翅膀根部斜到翅膀尾端）對摺（從中心點斜到翅膀尾端的上角），把翅膀<b>上半部往下摺</b>，翅膀變成一半寬。<b>不用翻面</b>，就在正面摺。兩邊都摺。',tip:'摺痕壓利，翅膀會比較挺。這一步讓翅膀尾端的紙疊成好幾層，比較重，就是平衡鳥的「配重」。',folds:'wingHalf'},
+ {title:'翼尖：紅線壓到藍線，塞進去',text:'在翅膀尾端，把<span style="color:#e0261b"><b>紅線</b></span>（尾端那條短邊）往上壓到<span style="color:#1f5fe0"><b>藍線</b></span>（翅膀上緣）上，壓出摺痕後，把這個小角<b>塞進翅膀兩層之間</b>。兩邊都做。',tip:'翼尖多塞了好幾層紙，比較重，這就是讓鳥站得住的「配重」：同樣重量，離支點越遠，影響越大。',folds:'tipTuck',tipGuide:true},
+ {title:'沿中線輕輕對摺',text:'沿著身體中間（鳥頭尖端往下那條線）輕輕對摺，兩邊翅膀往同一側立起來，像半開的書。不要壓死，摺到大約 90° 就好。',tip:'鳥頭尖端剛好在摺線上，稍微往下壓凹一點，就是鳥嘴。',mode3d:'fold'},
+ {title:'壓出鳥嘴',text:'捏住對摺好的身體，把鳥頭尖端稍微往下壓凹，做出一個小鳥嘴。鳥嘴尖就是等一下頂在指尖上的支點。',tip:'只要壓一點點就好，鳥嘴太長反而不好放。',mode3d:'beak'},
+ {title:'讓翅膀往下垂',text:'拿起來讓鳥嘴朝上，翅膀會往前、往下垂。紅點是重心：翅膀尖端的配重把重心拉到鳥嘴的<b>正下方</b>。',tip:'檢查：翼尖要比鳥嘴低。如果翼尖比鳥嘴高，把對摺的角度再收小一點，或把翅膀往下彎。',mode3d:'tilt'},
+ {title:'放上指尖',text:'另一隻手捏住身體中間，把鳥嘴尖對準食指指尖，輕輕放上去。等它停穩，再慢慢放開手。',tip:'放開後輕輕推一下翅膀，它會晃一晃再回到原位。<br>往一邊歪：把高的那邊翼尖往下壓，或在低的那邊對面夾一支迴紋針。<br>一直往前或往後栽：調整中間對摺的角度。',mode3d:'place'},
+ {title:'完成！',text:'平衡鳥站在指尖上了。也可以試試看放在筆尖、桌角，甚至鼻子上。',tip:'往下到「平衡實驗」，看看翅膀往上、攤平時會怎樣。',mode3d:'done'}
+];
+
+// 依序計算每一步
+const S0=[{pts:[[-14.5,-3],[14.5,-3],[14.5,0],[-14.5,0]],side:0,z:0,tag:'',pal:0},{pts:[[-14.5,0],[14.5,0],[14.5,3],[-14.5,3]],side:0,z:0,tag:'',pal:1}];
+const RUNS=[];let cur=S0;
+for(let i=1;i<STEPS.length;i++){
+  let folds=STEPS[i].folds;
+  if(STEPS[i].mode3d){RUNS[i]={before:cur,base:cur,parts:[],after:cur,mode3d:STEPS[i].mode3d};continue}
+  if(STEPS[i].seq){const r1=doStep(cur,STEPS[i].seq[0]),r2=doStep(r1.after,STEPS[i].seq[1]);
+    // [FIX 14] 拿掉 FIX 11：老師指出交接處沒有另外翻上來的三角形，那塊留在腿底下
+    // [FIX 15] 老師的照片：交接處兩側各有一塊印刷面朝上的三角形（一藍一黃），腿倒下時蓋住其中一塊（黃色）。
+    //  所以下半邊那塊三角形要留在「腿倒下的那一側」、印刷面朝上、壓在腿底下；第 12 步把腿翻成翅膀時才會露出來。
+    {const sx=STEPS[i].fin,A=r2.after;
+     const t=A.find(p=>p.pts.length===3&&p.side===1&&(p.tag==='none'||p.tag==='')&&cx(p)*sx>0&&p.pts.every(q=>q[1]>-1e-6));
+     if(t){t.pts=t.pts.map(q=>[q[0],-q[1]]).reverse();t.tag='hidT';
+       // [FIX 23] 這塊其實是兩層（上下兩半夾在一起，白面在裡面），所以正反兩面看到的都是印刷面
+       A.push({...t,pts:t.pts.slice().reverse(),side:t.side^1,z:t.z-0.5});}}
+    RUNS[i]={seq:[r1,r2],before:cur,base:[],parts:[],after:r2.after};cur=r2.after;continue}
+  if(folds==='kite'){ // 先沿肩線 y=0 切開，腿伸進鳥頭的那幾層也要一起摺
+    cur=cur.flatMap(p=>[1,-1].map(sg=>({...p,pts:clip(p.pts,[0,0],[1,0],sg)})).filter(q=>q.pts.length>2&&area(q.pts)>1e-5));
+    { const t=Math.tan(Math.PI/8)*3; // [FIX 17] 藏在腿底下的三角形不跟著摺，但修掉超出鳥頭斜邊的部分，免得露出來
+      cur=cur.map(p=>p.tag!=='hidT'?p:{...p,pts:clip(clip(p.pts,[0,3],[t,-3],-1),[0,3],[-t,-3],1)}).filter(p=>p.pts.length>2&&area(p.pts)>1e-5); }
+    folds=kiteFolds(cur);
+  }
+  // [FIX 21] 第 12 步摺線改了之後，原本推測的翼尖、塞配重兩步對不上新形狀；等老師的照片再重做，先不動紙
+  if(folds==='tips'||folds==='tuck'){RUNS[i]={before:cur,base:cur,parts:[],after:cur};continue}
+  if(folds==='none'){RUNS[i]={before:cur,base:cur,parts:[],after:cur};continue}
+  if(folds==='wingHalf')folds=wingHalfFolds(cur);
+  if(folds==='tipTuck')folds=tipTuckFolds(cur);
+  const r=doStep(cur,folds);RUNS[i]=r;cur=r.after;
+}
+function cyOf(p){return p.pts.reduce((s,q)=>s+q[1],0)/p.pts.length}
+// 鳥頭兩側三角形斜邊往中線摺（摺線是尖端角的平分線）
+function kiteFolds(state){
+  const t=Math.tan(Math.PI/8)*3; // 平分線與肩線的交點
+  return [
+    // [FIX 9] 照實拍：摺線從尖端一路斜到腿的外緣（約 y=-4.24），腿外側那一角也一起摺進來
+    {a:[0,3],d:[t,-3],s:[2.6,0.4],where:p=>cx(p)>0&&p.tag!=='hidT'},
+    {a:[0,3],d:[-t,-3],s:[-2.6,0.4],where:p=>cx(p)<0&&p.tag!=='hidT'}
+  ];
+}
+// [FIX 25] 照老師標示：不翻面，在正面摺。摺線＝從翅膀根部（中心點）斜到翅膀尾端上角的對角線，上半部往下摺
+function wingHalfFolds(state){
+  const out=[];
+  for(const [tag,sx] of [['wingR',1],['wingL',-1]]){
+    const P=state.filter(p=>p.tag===tag).flatMap(p=>p.pts);if(!P.length)continue;
+    const A=[0,4.0];
+    const xm=Math.max(...P.map(q=>q[0]*sx));
+    const far=P.filter(q=>q[0]*sx>xm-0.05).sort((u,v)=>u[1]-v[1])[0]; // 尾端最上面的角（畫面上 y 小＝上方）
+    const d=norm([far[0]-A[0],far[1]-A[1]]);
+    let n=[-d[1],d[0]];if(n[1]>0)n=[-n[0],-n[1]];
+    const m=[(A[0]+far[0])/2,(A[1]+far[1])/2];
+    out.push({a:A,d,s:[m[0]+n[0],m[1]+n[1]],only:tag});
+  }
+  return out;
+}
+// [FIX 26] 照老師 15:51 標示：尾端短邊（紅）壓到上緣（藍），摺線是兩邊夾角的平分線，小角往內塞（用往下摺近似）
+function tipGeom(state,tag,sx){
+  const P=state.filter(p=>p.tag===tag).flatMap(p=>p.pts);if(!P.length)return null;
+  const xm=Math.max(...P.map(q=>q[0]*sx));
+  const ends=P.filter(q=>q[0]*sx>xm-1.2);
+  const C=ends.slice().sort((u,v)=>u[1]-v[1])[0];           // 尾端上角（紅藍交點）
+  const E=ends.slice().sort((u,v)=>v[1]-u[1])[0];           // 尾端下角
+  const r=norm([E[0]-C[0],E[1]-C[1]]), b=norm([-C[0],4-C[1]]); // 紅線方向、藍線方向（往根部）
+  return {C,E,r,b,d:norm([r[0]+b[0],r[1]+b[1]])};
+}
+function tipTuckFolds(state){
+  const out=[];
+  for(const [tag,sx] of [['wingR',1],['wingL',-1]]){const g=tipGeom(state,tag,sx);if(!g)continue;
+    out.push({a:g.C,d:g.d,s:g.E,only:tag,under:true});}
+  return out;
+}
+function wingTop(sx){const g=Math.PI/2-2*0.4337;return {a:[0,4.0],d:norm([sx*Math.cos(g),-Math.sin(g)])}} // [FIX 20] 翅膀上緣跟著第 12 步的新摺線
+function tipFolds(state){
+  const out=[];
+  for(const [tag,sx] of [['wingR',1],['wingL',-1]]){
+    const pts=state.filter(p=>p.tag===tag).flatMap(p=>p.pts);
+    const xm=Math.max(...pts.map(q=>q[0]*sx));
+    const near=pts.filter(q=>q[0]*sx>xm-3.5);
+    const yb=Math.max(...near.map(q=>q[1]));
+    // 翼尖上角：最外側、最靠近翅膀上緣的點
+    const top=near.filter(q=>q[0]*sx>xm-0.6).sort((u,v)=>u[1]-v[1])[0];
+    const B=[sx*(xm-2.8),yb];
+    const d=[top[0]-B[0],top[1]-B[1]];
+    out.push({a:B,d,s:[sx*(xm+0.3),yb+0.3],only:tag,newTag:'tip'+(sx>0?'R':'L')});
+  }
+  return out;
+}
+function tuckFolds(state){
+  const out=[];
+  for(const [tag,sx] of [['tipR',1],['tipL',-1]]){
+    const w=wingTop(sx);
+    out.push({a:w.a,d:w.d,s:[sx*12,-6],only:tag,under:true,newTag:'wing'+(sx>0?'R':'L')});
+  }
+  return out;
+}
+/* ========== 立體繪圖（Three.js r128，可拖曳旋轉） ========== */
+const box=document.getElementById('fold3d');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+box.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#e9efe5');
+const camera=new THREE.PerspectiveCamera(32,4/3,0.1,800);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a9a8e,0.78));
+const sun=new THREE.DirectionalLight(0xffffff,0.5);sun.position.set(-10,30,18);scene.add(sun);
+const table=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshLambertMaterial({color:0xdde7d8}));
+table.rotation.x=-Math.PI/2;table.position.y=-0.05;scene.add(table);
+const COL0=new THREE.Color(FRONT),COL1=new THREE.Color(BACK);
+// 紙（固定容量，每幀只改頂點，不新增物件）
+const MAXT=8000,MAXE=16000,MAXR=4000;
+const pGeo=new THREE.BufferGeometry(),pPos=new Float32Array(MAXT*9),pCol=new Float32Array(MAXT*9);
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
+// [FIX 8] 顏色改成「紙的正反面」：白色是正面、藍色是印刷的背面（跟真的影印廣告紙一樣）。
+// 多邊形的繞行方向記錄了哪一面是正面（反射摺疊會同時翻面、也翻轉繞行方向），
+// 所以用同一份幾何做兩個網格：FrontSide 畫背面顏色、BackSide 畫正面顏色。
+const PAPER_W='#f6f3ea', PAPER_P='#8fc0e6';
+const pMatOpt={polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
+const paperBack=new THREE.Mesh(pGeo,new THREE.MeshLambertMaterial({...pMatOpt,color:PAPER_P,side:THREE.FrontSide}));
+const paperFront=new THREE.Mesh(pGeo,new THREE.MeshLambertMaterial({...pMatOpt,color:PAPER_W,side:THREE.BackSide}));
+paperBack.frustumCulled=false;paperFront.frustumCulled=false;scene.add(paperBack);scene.add(paperFront);
+const eGeo=new THREE.BufferGeometry(),ePos=new Float32Array(MAXE*6);eGeo.setAttribute('position',new THREE.BufferAttribute(ePos,3));
+const edges=new THREE.LineSegments(eGeo,new THREE.LineBasicMaterial({color:0x2f6b3a}));edges.frustumCulled=false;scene.add(edges);
+const rGeo=new THREE.BufferGeometry(),rPos=new Float32Array(MAXR*6);rGeo.setAttribute('position',new THREE.BufferAttribute(rPos,3));
+const redLines=new THREE.LineSegments(rGeo,new THREE.LineBasicMaterial({color:0xd9542b,depthTest:false}));redLines.renderOrder=5;redLines.frustumCulled=false;scene.add(redLines);
+const mGeo=new THREE.BufferGeometry(),mPos=new Float32Array(MAXR*6);mGeo.setAttribute('position',new THREE.BufferAttribute(mPos,3));
+// [FIX 18] 第 12 步的提示線：紅線、藍線、黑虛線（各用自己的顏色）
+const gGeo=new THREE.BufferGeometry(),gPos=new Float32Array(MAXR*6),gCol=new Float32Array(MAXR*6);
+gGeo.setAttribute('position',new THREE.BufferAttribute(gPos,3));gGeo.setAttribute('color',new THREE.BufferAttribute(gCol,3));
+const guideLines=new THREE.LineSegments(gGeo,new THREE.LineBasicMaterial({vertexColors:true,depthTest:false}));guideLines.renderOrder=6;guideLines.frustumCulled=false;scene.add(guideLines);
+const markLines=new THREE.LineSegments(mGeo,new THREE.LineBasicMaterial({color:0x2f6b3a,transparent:true,opacity:0.55}));markLines.frustumCulled=false;scene.add(markLines);
+const arrowHead=new THREE.Mesh(new THREE.ConeGeometry(0.45,1.1,12),new THREE.MeshBasicMaterial({color:0xd9542b,depthTest:false}));arrowHead.renderOrder=6;scene.add(arrowHead);
+const cgBall=new THREE.Mesh(new THREE.SphereGeometry(0.42,16,12),new THREE.MeshBasicMaterial({color:0xd9542b,depthTest:false}));cgBall.renderOrder=7;scene.add(cgBall);
+const pivotBall=new THREE.Mesh(new THREE.SphereGeometry(0.28,12,10),new THREE.MeshBasicMaterial({color:0x1f2d25,depthTest:false}));pivotBall.renderOrder=7;scene.add(pivotBall);
+const fingerGrp=new THREE.Group();
+{const m=new THREE.MeshLambertMaterial({color:0xf1c9a5});
+ const c=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.95,18,24),m);c.rotation.x=Math.PI/2;c.position.z=9;fingerGrp.add(c); // [FIX 6] 手指改從沒有紙的那一側伸過來，不再穿過紙
+ const t=new THREE.Mesh(new THREE.SphereGeometry(0.85,24,16),m);fingerGrp.add(t);}
+scene.add(fingerGrp);
+const cap=document.getElementById('cap3d');
+
+/* --- 圖層高度：重疊的紙一層一層往上疊 --- */
+const LAYER=0.06;
+function sat(A,B){for(const P of [A,B])for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];const nx=-(b[1]-a[1]),ny=b[0]-a[0];let a1=1e9,a2=-1e9,b1=1e9,b2=-1e9;for(const q of A){const v=q[0]*nx+q[1]*ny;a1=Math.min(a1,v);a2=Math.max(a2,v)}for(const q of B){const v=q[0]*nx+q[1]*ny;b1=Math.min(b1,v);b2=Math.max(b2,v)}const L=Math.hypot(nx,ny)*0.02;if(a2<=b1+L||b2<=a1+L)return false}return true}
+const rankCache=new WeakMap();
+function heights(state){
+  if(rankCache.has(state))return rankCache.get(state);
+  const idx=state.map((p,i)=>i).sort((i,j)=>state[i].z-state[j].z);
+  const h=new Array(state.length).fill(0);
+  for(let a=0;a<idx.length;a++){const i=idx[a];let r=0;for(let b=0;b<a;b++){const j=idx[b];if(state[j].z<state[i].z&&sat(state[i].pts,state[j].pts))r=Math.max(r,h[j]+1)}h[i]=r}
+  const out=h.map(r=>r*LAYER+0.02);rankCache.set(state,out);return out;
+}
+
+/* --- 一幀的內容 --- */
+const ease=v=>v<=0?0:v>=1?1:(v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2);
+function flatPolys(state){const H=heights(state);return state.map((p,i)=>({P:p.pts.map(q=>[q[0],H[i],q[1]]),pal:p.pal}))}
+function rotFlap(q,f,n,theta,h,under){
+  // h：圖層厚度，跟著紙一起轉（翻過去後變成另一側）
+  const vx=q[0]-f.a[0],vy=q[1]-f.a[1];const k=vx*f.d[0]+vy*f.d[1];const r=vx*n[0]+vy*n[1];
+  const c=Math.cos(theta),s=Math.sin(theta),u=under?-1:1;
+  const hor=r*c-u*h*s;
+  return [f.a[0]+k*f.d[0]+hor*n[0], u*r*s+h*c, f.a[1]+k*f.d[1]+hor*n[1]];
+}
+function flapNormal(f,flap){const C=centroid(flap);const n=[-f.d[1],f.d[0]];const sg=((C[0]-f.a[0])*n[0]+(C[1]-f.a[1])*n[1])>=0?1:-1;return [n[0]*sg,n[1]*sg]}
+function frameFlat(R,phase,t){
+  const F={polys:[],red:[],arrow:null,marks:[]};
+  if(phase==='done'){F.polys=flatPolys(R.after);return F}
+  const Hb=heights(R.before),Ha=heights(R.after);
+  // before 的索引
+  const idxOf=new Map(R.before.map((p,i)=>[p,i]));
+  const k=phase==='hint'?0:ease(t);
+  if(phase==='hint'){F.polys=flatPolys(R.before);}
+  else{
+    // base：位置不動，高度漸變
+    R.base.forEach((p,i)=>{const h0=hOf(p,R,Hb),h1=Ha[i];const h=h0+(h1-h0)*k;F.polys.push({P:p.pts.map(q=>[q[0],h,q[1]]),pal:p.pal})});
+    let ai=R.base.length;
+    if(R.parts.length&&R.parts[0].f.rot){ // 在桌面上轉半圈
+      const ang=Math.PI*k,c=Math.cos(ang),sn=Math.sin(ang);
+      R.parts[0].flap.forEach((p,j)=>{const h=Hb[j];F.polys.push({P:p.pts.map(q=>{const x=q[0],y=q[1]-1.5;return [x*c-y*sn,h+0.3*Math.sin(ang),1.5+x*sn+y*c]}),pal:p.pal})});
+      return F;
+    }
+    for(const {f,flap} of R.parts){
+      const n=flapNormal(f,flap);
+      for(const p of flap){
+        const h0=hOf(p,R,Hb),h1=Ha[ai++]||0;
+        const h=h0+(-h1-h0)*k;
+        F.polys.push({P:p.pts.map(q=>rotFlap(q,f,n,Math.PI*k,h,f.under)),pal:p.pal});
+      }
+    }
+  }
+  if(phase==='hint'||k<0.2){
+    for(const {f,flap} of R.parts){
+      if(f.rot){F.label='在桌上轉半圈';continue}
+      if(f.flip){const n=flapNormal(f,flap);addArc(f,n,flap,F);continue}
+      let lo=1e9,hi=-1e9;for(const p of flap)for(const q of p.pts){const kk=(q[0]-f.a[0])*f.d[0]+(q[1]-f.a[1])*f.d[1];lo=Math.min(lo,kk);hi=Math.max(hi,kk)}
+      lo-=0.8;hi+=0.8;const y=0.5;
+      F.red.push([[f.a[0]+lo*f.d[0],y,f.a[1]+lo*f.d[1]],[f.a[0]+hi*f.d[0],y,f.a[1]+hi*f.d[1]]]);
+      addArc(f,flapNormal(f,flap),flap,F);
+    }
+  }
+  return F;
+}
+function hOf(p,R,Hb){const i=R.before.indexOf(p);if(i>=0)return Hb[i];
+  // 被切開的小塊：找包含它重心的原多邊形
+  const c=centroid([p]);for(let j=0;j<R.before.length;j++){if(R.before[j].z===p.z&&inPoly(c,R.before[j].pts))return Hb[j]}return 0.02}
+function inPoly(c,P){let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];const cr=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);if(cr>1e-9)s|=1;else if(cr<-1e-9)s|=2}return s!==3}
+function addArc(f,n,flap,F){
+  const C=centroid(flap);const pts=[];
+  for(let i=0;i<=16;i++){const th=Math.PI*i/16*0.92;pts.push(rotFlap(C,f,n,th,0.6,f.under))}
+  for(let i=0;i<pts.length-1;i++)F.red.push([pts[i],pts[i+1]]);
+  F.arrow=[pts[pts.length-2],pts[pts.length-1]];
+}
+/* 第 6、7 步：沿紅線往內摺 → 垂直立起來 → 往上壓平 */
+function rotAxis(P,A,D,ang){ // Rodrigues：繞通過 A、方向 D 的軸旋轉
+  const v=[P[0]-A[0],P[1]-A[1],P[2]-A[2]];const c=Math.cos(ang),s=Math.sin(ang);
+  const dv=D[0]*v[0]+D[1]*v[1]+D[2]*v[2];
+  const cr=[D[1]*v[2]-D[2]*v[1],D[2]*v[0]-D[0]*v[2],D[0]*v[1]-D[1]*v[0]];
+  return [A[0]+v[0]*c+cr[0]*s+D[0]*dv*(1-c),A[1]+v[1]*c+cr[1]*s+D[1]*dv*(1-c),A[2]+v[2]*c+cr[2]*s+D[2]*dv*(1-c)];
+}
+/* 第 6、7 步：沿紅線往內夾 → 沿斜摺痕立起來 → 往上壓平
+   [FIX 2] 中間菱形那塊紙不再消失：下三角留在桌上、上三角夾下來蓋住它，
+   腿沿斜摺痕（真正的轉軸）整片轉起來，紙始終連在一起。 */
+function frameFin(step,phase,t){
+  const sx=STEPS[step].fin,R=RUNS[step];const F={polys:[],red:[],marks:[]};
+  const Hb=heights(R.before);
+  R.before.forEach((p,i)=>{if(cx(p)*sx<0)F.polys.push({P:p.pts.map(q=>[q[0],Hb[i],q[1]]),pal:p.pal})});
+  const L=14.5;const k=phase==='hint'?0:t;
+  // [FIX 12] 照老師的錄影重做：
+  //  ① 上下兩半沿中線往內夾，整片「垂直立起來」（還是跟紙條同一方向）；
+  //  ② 立著的那片「轉向一邊」：以交接處 (3,0) 為軸，在桌面上轉 90°，變成跟紙條垂直；
+  //  ③ 往一邊倒下壓平。交接處的三角形（下半邊那塊）同時沿中線翻過來，壓在最上面。
+  // [FIX 13] 底板不能破：交接處用「同一個連續的位置函數」，相鄰的紙共用的邊一定接在一起。
+  //  腿（x≥3）做剛體動作；靠近交接處 x<3 的那一小塊，用三個角點內插（會稍微拉伸，但不會裂開）。
+  //  上、下半邊三角形都平放在腿底下，不另外翻動。
+  const th=ease(k/0.4)*Math.PI/2;           // ① 立起來
+  const sw=ease((k-0.4)/0.32)*Math.PI/2;     // ② 轉向一邊
+  const lay=ease((k-0.72)/0.28)*Math.PI/2;   // ③ 倒下壓平
+  const fl=0;                                // [FIX 14] 下半邊三角形不另外翻，留在腿底下
+  const gap=0.1*Math.sin(Math.PI*Math.min(1,k/0.95));
+  const sl=Math.sin(lay),cl=Math.cos(lay),c=Math.cos(sw),s2=Math.sin(sw);
+  const legR=(x,v)=>{ // 剛體：立起來→繞 (3,0) 的垂直軸轉 90°→以 X=3 為軸倒下
+    const h=Math.abs(v)*Math.sin(th)+(v<0?gap:0), w=Math.abs(v)*Math.cos(th)*(v<0?-1:1);
+    const dx=x-3,dz=w;
+    let X=3+dx*c+dz*s2, Z=-dx*s2+dz*c;
+    X=X-h*sl; const H=h*cl;
+    return [X,H+0.03+(v>0?0.07:0)*sl,Z];
+  };
+  const triB=(x,v)=>[x,0.02+Math.abs(v)*Math.sin(fl)+0.16*(fl/Math.PI),v*Math.cos(fl)]; // 下半邊三角形
+  const lerp3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  const leg=(x,v)=>{
+    if(x>=3-1e-9)return legR(x,v);
+    const lc=(3-x)/3, sg=v>=0?1:-1;
+    const C=sg>0?[0,0.02,3]:triB(0,-3);
+    if(lc>=1-1e-9)return C;
+    const t=(v-sg*3*lc)/(1-lc);
+    return lerp3(legR(3,t),C,lc);
+  };
+  const triTop=(x,v)=>[x,0.02,v];
+  const triBot=triB;
+  const pieces=[
+    {pts:[[0,0],[3,0],[0,3]],pal:1,f:triTop},
+    {pts:[[0,0],[0,-3],[3,0]],pal:0,f:triBot},
+    {pts:[[3,0],[L,0],[L,3],[0,3]],pal:1,f:leg,n:10},
+    {pts:[[3,0],[0,-3],[L,-3],[L,0]],pal:0,f:leg,n:10}
+  ];
+  for(const pc of pieces){
+    const parts=pc.n?subdiv(pc.pts,pc.n,L):[pc.pts];
+    parts.forEach(P=>F.polys.push({P:P.map(([x,v])=>{const w=pc.f(x,v);return [sx*w[0],w[1],w[2]]}),pal:pc.pal,ed:pc.n?edgeMask(P,pc.pts):null}));
+  }
+  if(phase==='hint'){
+    const g=[[[sx*3,0],[sx*14.5,0]],[[sx*3,0],[0,-3]],[[sx*3,0],[0,3]]];
+    for(const [p,q] of g)F.red.push([[p[0],0.3,p[1]],[q[0],0.3,q[1]]]);
+    F.label='沿紅線往內摺';
+  }else F.label=k<0.4?'沿紅線往內夾，垂直立起來':(k<0.72?'立著轉向一邊':'倒下壓平');
+  return F;
+}
+// 把多邊形沿 x 切成 n 條，轉動時看起來比較平順
+function subdiv(pts,n,L){const out=[];for(let i=0;i<n;i++){let P=clip(pts,[L*i/n,0],[0,1],-1);P=clip(P,[L*(i+1)/n,0],[0,1],1);if(P.length>2&&area(P)>1e-5)out.push(P)}return out}
+function edgeMask(P,orig){ // 只畫原本外框上的邊
+  const on=(a,b)=>orig.some((o,i)=>{const p=o,q=orig[(i+1)%orig.length];const c1=Math.abs((q[0]-p[0])*(a[1]-p[1])-(q[1]-p[1])*(a[0]-p[0])),c2=Math.abs((q[0]-p[0])*(b[1]-p[1])-(q[1]-p[1])*(b[0]-p[0]));return c1<1e-6&&c2<1e-6});
+  const m=[];for(let i=0;i<P.length;i++)if(on(P[i],P[(i+1)%P.length]))m.push(i);return m;
+}
+/* 對摺之後的立體鳥 */
+let M3=null;
+function model3d(){
+  if(M3)return M3;
+  const flat=RUNS[STEPS.findIndex(s=>s.mode3d)].after;
+  const Hs=heights(flat);const polys=[];
+  // [FIX 4] 只保留最上層和最下層的紙，中間夾層不畫，立體鳥才不會破圖
+  const vis=flat.map((p,i)=>{const c=centroid([p]);let top=true,bot=true;
+    flat.forEach((q,j)=>{if(j===i)return;if(!inPoly(c,q.pts))return;if(q.z>p.z)top=false;if(q.z<p.z)bot=false});
+    return top?0.03:(bot?-0.03:null)});
+  flat.forEach((p,pi)=>{if(vis[pi]===null)return;
+    for(const sg of [1,-1]){
+      const q=clip(p.pts,[0,0],[0,1],sg);
+      if(!(q.length>2&&area(q)>1e-4))continue;
+      for(const hs of [1,-1]){
+        const r=clip(q,[0,HB],[1,0],hs);
+        if(r.length>2&&area(r)>1e-4){const c=r.reduce((a,v)=>[a[0]+v[0]/r.length,a[1]+v[1]/r.length],[0,0]);polys.push({pts:r,pal:p.pal,z:p.z,lh:vis[pi],head:c[1]<HB&&Math.abs(c[0])<1.6});}
+      }
+    }
+  });
+  M3={polys};return M3;
+}
+let FOLD=Math.PI*0.3;const HB=1.3;let BEND=1;
+function xf(p,phi,psi,head,lh){
+  let y=p[1],z0=0;
+  if(head&&BEND>0){const b=BEND*1.0,dy=p[1]-HB;y=HB+dy*Math.cos(b);z0=-dy*Math.sin(b)}
+  const L0=(lh||0);
+  // 對摺：兩半往同一側立起（加上圖層厚度，讓紙不互相穿透）
+  const sg=p[0]>=0?1:-1;
+  let x=p[0]*Math.cos(phi)-sg*L0*Math.sin(phi), z=Math.abs(p[0])*Math.sin(phi)+z0+L0*Math.cos(phi);
+  const y2=y*Math.cos(psi)-z*Math.sin(psi), z2=y*Math.sin(psi)+z*Math.cos(psi);
+  return [x,y2,z2];
+}
+function cgOf3(phi,psi){let sx=0,sy=0,sz=0,sa=0;for(const p of model3d().polys){const A=area(p.pts);let c=[0,0];p.pts.forEach(q=>{c[0]+=q[0]/p.pts.length;c[1]+=q[1]/p.pts.length});const P=xf(c,phi,psi,p.head,p.lh);sx+=P[0]*A;sy+=P[1]*A;sz+=P[2]*A;sa+=A}return [sx/sa,sy/sa,sz/sa]}
+function beakTip(phi,psi){return xf([0,0.02],phi,psi,true,0)}
+function psiEq(phi){BEND=1;const c=cgOf3(phi,0),t=beakTip(phi,0);return -Math.atan2(c[2]-t[2],c[1]-t[1])} // [FIX 7] 以壓凹後的鳥嘴尖當支點
+const HANG=14; // 掛在指尖上時，鳥嘴的世界高度
+function frame3D(kind,phase,t){
+  const F={polys:[],red:[],marks:[]};
+  const k=phase==='done'?1:(phase==='hint'?0:t);
+  if(kind==='fold'||kind==='beak'){
+    BEND=kind==='beak'?k:0;const phi=kind==='fold'?FOLD*ease(k):FOLD;
+    for(const p of model3d().polys)F.polys.push({P:p.pts.map(q=>{const v=xf(q,phi,0,p.head,p.lh);return [v[0],v[2]+0.02,v[1]]}),pal:p.pal});
+    if(kind==='fold'&&phase==='hint')F.red.push([[0,0.4,-1.5],[0,0.4,6]]);
+    F.label=kind==='fold'?'沿中線對摺，兩邊翅膀立起來':'鳥頭尖端稍微壓凹＝鳥嘴';
+    BEND=1;return F;
+  }
+  BEND=1;const pe=psiEq(FOLD);
+  let psi=pe,drop=0;
+  if(kind==='tilt')psi=pe*ease(k);
+  if(kind==='place'){drop=phase==='done'?0:Math.max(0,1-k*2.2)*7;if(phase==='fold'&&k>0.45)psi=pe+0.22*Math.exp(-(k-0.45)*5)*Math.sin((k-0.45)*28)}
+  const T=beakTip(FOLD,psi); // 讓鳥嘴尖剛好在指尖上
+  for(const p of model3d().polys)F.polys.push({P:p.pts.map(q=>{const v=xf(q,FOLD,psi,p.head,p.lh);return [v[0]-T[0],HANG-(v[1]-T[1])+drop,v[2]-T[2]]}),pal:p.pal});
+  const C=cgOf3(FOLD,psi);
+  F.cg=[C[0]-T[0],HANG-(C[1]-T[1])+drop,C[2]-T[2]];F.pivot=[0,HANG+drop+0.25,0];
+  F.finger=kind!=='tilt';
+  if(kind==='tilt'){F.red.push([[0,HANG+3,0],[0,HANG-14,0]]);F.label='紅點＝重心，會轉到鳥嘴正下方'}
+  else F.label=drop>0?'鳥嘴尖對準指尖，輕輕放':'鳥嘴＝支點，重心在正下方';
+  return F;
+}
+function frameMarks(i,phase){
+  const S=STEPS[i];let m=null;
+  if(phase==='done')m=S.marks==='all'?'all':(S.marks==='left'&&STEPS[i+1]&&STEPS[i+1].marks?'left':null);
+  else if(phase==='hint')m=S.marks&&S.marks!=='all'?(STEPS[i-1].marks==='all'?'all':'left'):null;
+  if(!m)return [];
+  const segs=[[[-14.5,0],[0,0]],[[0,3],[-3,0]],[[-3,0],[0,-3]]];
+  if(m==='all')segs.push([[0,0],[14.5,0]],[[0,3],[3,0]],[[3,0],[0,-3]]);
+  return segs.map(([p,q])=>[[p[0],0.09,p[1]],[q[0],0.09,q[1]]]);
+}
+function buildFrame(i,phase,t){
+  let F;
+  if(i===0)F={polys:flatPolys(S0),red:[],marks:[]};
+  else{
+    const R=RUNS[i];
+    if(R.mode3d)F=frame3D(R.mode3d,phase,t);
+    else if(STEPS[i].fin&&phase!=='done')F=frameFin(i,phase,t);
+    else F=frameFlat(R,phase,t);
+    if(!R.mode3d)F.marks=F.marks.concat(frameMarks(i,phase));
+    if(STEPS[i].tipGuide&&(phase==='hint'||(phase!=='done'&&t<0.3))){
+      F.red=F.red.filter(([a,c])=>!(a[1]===0.5&&c[1]===0.5));F.guide=[];const y=0.7;
+      for(const [tag,sx] of [['wingR',1],['wingL',-1]]){const g=tipGeom(RUNS[i].before,tag,sx);if(!g)continue;
+        const L=Math.hypot(g.E[0]-g.C[0],g.E[1]-g.C[1]);
+        F.guide.push([[g.C[0],y,g.C[1]],[g.E[0],y,g.E[1]],'#e0261b'],[[g.C[0],y,g.C[1]],[g.C[0]+g.b[0]*L*1.3,y,g.C[1]+g.b[1]*L*1.3],'#1f5fe0']);
+        for(let j=0;j<6;j++){const t0=j/6*L,t1=t0+L/12;F.guide.push([[g.C[0]+g.d[0]*t0,y,g.C[1]+g.d[1]*t0],[g.C[0]+g.d[0]*t1,y,g.C[1]+g.d[1]*t1],'#111111'])}}
+      F.label='紅線壓到藍線，小角塞進去';
+    }
+    if(STEPS[i].guide&&(phase==='hint'||(phase!=='done'&&t<0.3))){
+      // 紅線：腿上橫的邊；藍線：鳥頭摺進來的斜邊；黑虛線：把紅線壓到藍線上時的摺痕
+      F.red=F.red.filter(([a,c])=>!(a[1]===0.5&&c[1]===0.5));F.guide=[];
+      const y=0.6,A=[0,4.0],bl=[Math.cos(0.8674),Math.sin(0.8674)],cr=[Math.cos(0.4337),Math.sin(0.4337)]; // [FIX 19] 照老師照片：紅線＝從中縫往外的橫線（到鳥頭斜邊）；藍線＝同一點斜到腿外緣（約 50°）
+      for(const sx of [1,-1]){
+        const P=(d,len)=>[[sx*A[0],y,A[1]],[sx*(A[0]+d[0]*len),y,A[1]+d[1]*len]];
+        const r=P([1,0],1.65),b=P(bl,4.64);F.guide.push([r[0],r[1],'#e0261b'],[b[0],b[1],'#1f5fe0']);
+        const L=3.3;for(let j=0;j<7;j++){const t0=j/7*L,t1=t0+L/14;F.guide.push([[sx*(A[0]+cr[0]*t0),y,A[1]+cr[1]*t0],[sx*(A[0]+cr[0]*t1),y,A[1]+cr[1]*t1],'#111111'])}
+      }
+      F.label='把紅線壓到藍線上，黑虛線就是摺線';
+    }
+  }
+  return F;
+}
+/* --- 寫入幾何 --- */
+let lastBounds=null;
+function upload(F){
+  let tv=0,ev=0;
+  const b=[1e9,1e9,1e9,-1e9,-1e9,-1e9];
+  for(const p of F.polys){
+    const P=p.P,col=p.pal?COL1:COL0;
+    for(let i=1;i<P.length-1&&tv<MAXT;i++){
+      for(const v of [P[0],P[i],P[i+1]]){pPos[tv*9+0]=0;}
+      const tri=[P[0],P[i],P[i+1]];
+      for(let j=0;j<3;j++){const o=tv*9+j*3;pPos[o]=tri[j][0];pPos[o+1]=tri[j][1];pPos[o+2]=tri[j][2];pCol[o]=col.r;pCol[o+1]=col.g;pCol[o+2]=col.b}
+      tv++;
+    }
+    for(let i=0;i<P.length&&ev<MAXE;i++){if(p.ed&&!p.ed.includes(i))continue;const a=P[i],c=P[(i+1)%P.length];const o=ev*6;ePos[o]=a[0];ePos[o+1]=a[1]+0.004;ePos[o+2]=a[2];ePos[o+3]=c[0];ePos[o+4]=c[1]+0.004;ePos[o+5]=c[2];ev++}
+    for(const q of P){b[0]=Math.min(b[0],q[0]);b[1]=Math.min(b[1],q[1]);b[2]=Math.min(b[2],q[2]);b[3]=Math.max(b[3],q[0]);b[4]=Math.max(b[4],q[1]);b[5]=Math.max(b[5],q[2])}
+  }
+  pGeo.setDrawRange(0,tv*3);pGeo.attributes.position.needsUpdate=true;pGeo.attributes.color.needsUpdate=true;pGeo.computeVertexNormals();
+  eGeo.setDrawRange(0,ev*2);eGeo.attributes.position.needsUpdate=true;
+  const put=(arr,geo,segs)=>{let n=0;for(const [a,c] of segs){if(n>=MAXR)break;const o=n*6;arr[o]=a[0];arr[o+1]=a[1];arr[o+2]=a[2];arr[o+3]=c[0];arr[o+4]=c[1];arr[o+5]=c[2];n++}geo.setDrawRange(0,n*2);geo.attributes.position.needsUpdate=true};
+  put(rPos,rGeo,F.red);put(mPos,mGeo,F.marks||[]);
+  {let n=0;for(const [a,c,col] of (F.guide||[])){if(n>=MAXR)break;const o=n*6;const C=new THREE.Color(col);
+    gPos.set([a[0],a[1],a[2],c[0],c[1],c[2]],o);gCol.set([C.r,C.g,C.b,C.r,C.g,C.b],o);n++}
+   gGeo.setDrawRange(0,n*2);gGeo.attributes.position.needsUpdate=true;gGeo.attributes.color.needsUpdate=true;}
+  if(F.arrow){const [a,c]=F.arrow;arrowHead.visible=true;arrowHead.position.set(c[0],c[1],c[2]);const dir=new THREE.Vector3(c[0]-a[0],c[1]-a[1],c[2]-a[2]).normalize();arrowHead.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir)}else arrowHead.visible=false;
+  cgBall.visible=!!F.cg;if(F.cg)cgBall.position.set(...F.cg);
+  pivotBall.visible=!!F.pivot;if(F.pivot)pivotBall.position.set(...F.pivot);
+  fingerGrp.visible=!!F.finger;fingerGrp.position.set(0,HANG-0.9,0);
+  table.visible=false;
+  cap.textContent=F.label||'';cap.style.display=F.label?'block':'none';
+  return b;
+}
+
+/* --- 相機：拖曳旋轉、滾輪/雙指縮放（r128 沒有 OrbitControls，自己寫） --- */
+const view={yaw:0,pitch:1.05,dist:40,tx:0,ty:0,tz:0,tYaw:0,tPitch:1.05,tDist:40,tTx:0,tTy:0,tTz:0,zoom:1};
+function viewFor(i){
+  const R=RUNS[i];
+  if(i>0&&R.mode3d&&R.mode3d!=='fold'&&R.mode3d!=='beak')return {pitch:0.25,yaw:Math.PI-0.45}; // 從手指另一側看，手指不會擋住鳥
+  if(i>0&&R.mode3d)return {pitch:0.85,yaw:-0.4};
+  if(STEPS[i].fin)return {pitch:0.75,yaw:-0.5*STEPS[i].fin}; // [FIX 1] 斜角看，立起來的那片才看得清楚
+  return {pitch:1.0,yaw:0};
+}
+function aim(bnds){
+  const cx3=(bnds[0]+bnds[3])/2,cy3=(bnds[1]+bnds[4])/2,cz3=(bnds[2]+bnds[5])/2;
+  const r=Math.max(bnds[3]-bnds[0],bnds[4]-bnds[1],bnds[5]-bnds[2],8)*0.5;
+  view.tTx=cx3;view.tTy=cy3;view.tTz=cz3;view.tDist=r/Math.tan(camera.fov*Math.PI/360)*1.05;
+}
+let drag=null;const ptrs=new Map();
+renderer.domElement.style.touchAction='none';
+renderer.domElement.addEventListener('pointerdown',e=>{renderer.domElement.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,d:null}});
+renderer.domElement.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const [p1,p2]=[...ptrs.values()];const d=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);if(drag&&drag.d)view.zoom=Math.min(3,Math.max(0.35,view.zoom*drag.d/d));drag={d};return}
+  view.tYaw-= (e.clientX-prev[0])*0.008;view.tPitch=Math.min(1.5,Math.max(-0.2,view.tPitch+(e.clientY-prev[1])*0.006));
+});
+const endPtr=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2&&drag)drag.d=null};
+renderer.domElement.addEventListener('pointerup',endPtr);renderer.domElement.addEventListener('pointercancel',endPtr);
+renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();view.zoom=Math.min(3,Math.max(0.35,view.zoom*(e.deltaY>0?1.1:0.9)))},{passive:false});
+document.getElementById('resetView').onclick=()=>{const v=viewFor(step);view.tYaw=v.yaw;view.tPitch=v.pitch;view.zoom=1};
+function resize(){const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(box);resize();
+
+/* ========== 播放控制 ========== */
+let step=0,autoMode=false;
+let phase='done',phaseT=0,playing=null; // playing: {e:經過秒數, hold, dur}
+const $=id=>document.getElementById(id);
+const dotsBox=$('dots');
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.className='dot';b.textContent=i;b.title=s.title;b.onclick=()=>{stopAuto();go(i,true)};dotsBox.appendChild(b)});
+function updateText(){
+  const s=STEPS[step];
+  $('stepno').textContent='STEP '+step+' / '+(STEPS.length-1);
+  $('steptitle').textContent=s.title;$('steptext').innerHTML=s.text;$('steptip').innerHTML=s.tip||'';
+  $('prev').disabled=step===0;$('next').disabled=step===STEPS.length-1;
+  $('play').disabled=step===0||RUNS[step]?.mode3d==='done';
+  [...dotsBox.children].forEach((b,i)=>{b.classList.toggle('on',i===step);b.classList.toggle('done',i<step)});
+  let flips=0;for(let i=1;i<=step;i++)if(STEPS[i].folds==='flip'||STEPS[i].folds==='flipV')flips++;
+  $('badge').textContent=step===0?'紙條':(flips%2?'背面朝上':'正面朝上');
+}
+function stepBounds(i){
+  const a=upload(buildFrame(i,i===0||RUNS[i].mode3d==='done'?'done':'hint',0));
+  const b=upload(buildFrame(i,'done',1));
+  return [Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.min(a[2],b[2]),Math.max(a[3],b[3]),Math.max(a[4],b[4]),Math.max(a[5],b[5])];
+}
+function go(i,autoplay){
+  step=i;playing=null;updateText();
+  const v=viewFor(i);view.tYaw=v.yaw;view.tPitch=v.pitch;view.zoom=1;
+  aim(stepBounds(i));
+  if(i===0||RUNS[i].mode3d==='done'){phase='done';phaseT=1}else{phase='hint';phaseT=0}
+  if(autoplay)setTimeout(()=>{if(step===i)play()},450);
+}
+function play(){
+  if(step===0||RUNS[step].mode3d==='done')return;
+  const slow=$('slow').checked;
+  const place=RUNS[step].mode3d==='place',fin=!!STEPS[step].fin;
+  playing={e:0,hold:place?0:(slow?0.9:0.55),dur:place?(slow?6:4.2):(fin?(slow?6:3.6):(slow?3.4:1.9))};
+  phase='hint';phaseT=0;
+}
+function stopAuto(){autoMode=false;$('auto').textContent='⏵ 從頭自動播放'}
+$('play').onclick=()=>{stopAuto();go(step,true)};
+$('next').onclick=()=>{stopAuto();if(step<STEPS.length-1)go(step+1,true)};
+$('prev').onclick=()=>{stopAuto();if(step>0){go(step-1,false);phase='done';phaseT=1}};
+$('auto').onclick=()=>{if(autoMode){stopAuto();playing=null;return}autoMode=true;$('auto').textContent='⏸ 停止自動播放';go(0,false);setTimeout(()=>{if(autoMode)go(1,true)},1500)};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();if(e.key===' '){e.preventDefault();$('play').click()}});
+
+const clock=new THREE.Clock();
+let autoWait=-1;
+function animate(){
+  requestAnimationFrame(animate);
+  let dt=clock.getDelta();if(dt>0.1)dt=0.1; // 每幀只取一次
+  if(playing){
+    playing.e+=dt;
+    if(playing.e<playing.hold){phase='hint';phaseT=0}
+    else{phaseT=Math.min(1,(playing.e-playing.hold)/playing.dur);phase='fold';
+      if(phaseT>=1){phase='done';phaseT=1;playing=null;if(autoMode)autoWait=0.9}}
+  }
+  if(autoWait>=0){autoWait-=dt;if(autoWait<0){if(autoMode&&step<STEPS.length-1)go(step+1,true);else stopAuto()}}
+  upload(buildFrame(step,phase,phaseT));
+  const s=Math.min(1,dt*5);
+  view.yaw+=(view.tYaw-view.yaw)*s;view.pitch+=(view.tPitch-view.pitch)*s;
+  view.dist+=(view.tDist*view.zoom-view.dist)*s;
+  view.tx+=(view.tTx-view.tx)*s;view.ty+=(view.tTy-view.ty)*s;view.tz+=(view.tTz-view.tz)*s;
+  const cp=Math.cos(view.pitch);
+  camera.position.set(view.tx+view.dist*cp*Math.sin(view.yaw),view.ty+view.dist*Math.sin(view.pitch),view.tz+view.dist*cp*Math.cos(view.yaw));
+  camera.lookAt(view.tx,view.ty,view.tz);
+  renderer.render(scene,camera);
+}
+go(0,false);
+view.yaw=view.tYaw;view.pitch=view.tPitch;view.dist=view.tDist;view.tx=view.tTx;view.ty=view.tTy;view.tz=view.tTz;
+animate();
+
+/* ========== 平衡實驗（正面看） ========== */
+const bal=document.getElementById('bal');
+const W_LEN=11, M_WING=1.0, M_TIP=0.35, M_CLIP=0.9, M_BODY=0.25;
+let alpha=38, theta=0, omega=0, fallen=false, fallT=0;
+function bodyMasses(){
+  const a=alpha*Math.PI/180, ms=[];
+  for(const sx of [-1,1]){
+    const dx=sx*Math.cos(a), dy=Math.sin(a);
+    ms.push({m:M_WING,x:dx*W_LEN/2,y:dy*W_LEN/2});
+    ms.push({m:M_TIP,x:dx*W_LEN*0.95,y:dy*W_LEN*0.95});
+  }
+  ms.push({m:M_BODY,x:0,y:1.4});
+  if($('clipR').checked)ms.push({m:M_CLIP,x:Math.cos(a)*W_LEN,y:Math.sin(a)*W_LEN+0.6});
+  if($('clipL').checked)ms.push({m:M_CLIP,x:-Math.cos(a)*W_LEN,y:Math.sin(a)*W_LEN+0.6});
+  return ms;
+}
+function cgOf(ms){let M=0,x=0,y=0,I=0;for(const q of ms){M+=q.m;x+=q.m*q.x;y+=q.m*q.y;I+=q.m*(q.x*q.x+q.y*q.y)}return {M,x:x/M,y:y/M,I}}
+function rot(x,y,t){return [x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)]}
+function bel(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||bal).appendChild(e);return e}
+function drawBal(){
+  bal.innerHTML='';
+  bel('rect',{x:-30,y:-30,width:60,height:60,fill:'#e9efe5'});
+  // 手指
+  bel('path',{d:'M-1.4,17 L-1.4,1.2 Q-1.4,-0.1 0,-0.1 Q1.4,-0.1 1.4,1.2 L1.4,17Z',fill:'#f1c9a5',stroke:'#c89a74','stroke-width':0.1});
+  const ms=bodyMasses(),cg=cgOf(ms);
+  const g=bel('g',{transform:`translate(0,${fallen?fallT*fallT*14:0}) rotate(${(theta*180/Math.PI).toFixed(2)})`});
+  const a=alpha*Math.PI/180;
+  for(const sx of [-1,1]){
+    const ex=sx*Math.cos(a)*W_LEN, ey=Math.sin(a)*W_LEN;
+    const nx=-Math.sin(a)*sx, ny=Math.cos(a);
+    const w0=0.6,w1=1.9;
+    const pts=[[0,0],[ex,ey],[ex+nx*w1,ey+ny*w1],[nx*w0,ny*w0]];
+    bel('path',{d:'M'+pts.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join('L')+'Z',fill:FRONT,stroke:EDGE,'stroke-width':0.12,'stroke-linejoin':'round'},g);
+    // 翼尖配重
+    const tx=sx*Math.cos(a)*W_LEN*0.9, ty=Math.sin(a)*W_LEN*0.9;
+    bel('path',{d:`M${tx},${ty}L${ex},${ey}L${ex+nx*w1},${ey+ny*w1}Z`,fill:'#4f9a55',stroke:EDGE,'stroke-width':0.1},g);
+    const clipOn=sx>0?$('clipR').checked:$('clipL').checked;
+    if(clipOn){
+      const cx=ex+nx*0.9,cy=ey+ny*0.9+0.6;
+      bel('rect',{x:cx-0.55,y:cy-1.3,width:1.1,height:2.6,rx:0.5,fill:'none',stroke:'#7d8a92','stroke-width':0.28},g);
+      bel('rect',{x:cx-0.25,y:cy-0.8,width:0.5,height:1.8,rx:0.25,fill:'none',stroke:'#7d8a92','stroke-width':0.2},g);
+    }
+  }
+  bel('path',{d:'M0,0 L1.1,1.8 L0,3 L-1.1,1.8Z',fill:BACK,stroke:EDGE,'stroke-width':0.12},g);
+  // 重心
+  bel('circle',{cx:cg.x,cy:cg.y,r:0.62,fill:RED,stroke:'#fff','stroke-width':0.15},g);
+  // 鉛垂線與支點
+  bel('line',{x1:0,y1:-12,x2:0,y2:14,stroke:'#7a8a80','stroke-width':0.08,'stroke-dasharray':'0.5 0.4'});
+  bel('circle',{cx:0,cy:0,r:0.45,fill:'#1f2d25'});
+  const t1=bel('text',{x:0.9,y:-0.9,'font-size':1.25,fill:'#1f2d25','font-family':'sans-serif'});t1.textContent='支點';
+  const wc=rot(cg.x,cg.y,theta);
+  const t2=bel('text',{'text-anchor':'end',x:wc[0]-1.0,y:wc[1]+(fallen?fallT*fallT*14:0)+0.45,'font-size':1.25,fill:RED,'font-family':'sans-serif'});t2.textContent='重心';
+}
+function setStatus(){
+  const cg=cgOf(bodyMasses());const st=$('status');
+  if(fallen){st.className='status bad';st.textContent='翻倒了！重心跑到支點上方。';return}
+  if(cg.y>0.8){
+    const tilt=Math.abs(theta)*180/Math.PI;
+    if(Math.abs(omega)<0.02&&tilt>3){st.className='status warn';st.textContent=`站住了，但歪了約 ${tilt.toFixed(0)}°：重心偏到一邊。`}
+    else{st.className='status ok';st.textContent='站得穩！重心在支點正下方。'}
+  }else if(cg.y>-0.2){st.className='status warn';st.textContent='很容易晃：重心差不多和支點一樣高。'}
+  else{st.className='status bad';st.textContent='站不住：重心在支點上方。'}
+}
+let last=performance.now();
+function simLoop(now){
+  const dt=Math.min(0.033,(now-last)/1000);last=now;
+  const ms=bodyMasses(),cg=cgOf(ms);
+  if(!fallen){
+    const K=9.8*cg.M/cg.I*6;
+    for(let k=0;k<4;k++){
+      const h=dt/4;
+      const rx=cg.x*Math.cos(theta)-cg.y*Math.sin(theta);
+      const ry=cg.x*Math.sin(theta)+cg.y*Math.cos(theta);
+      const acc=K*rx; // 重力力矩：重心偏右→往回轉
+      omega+=(acc-1.1*omega)*h;theta+=omega*h;
+      if(ry<-0.3&&Math.abs(theta)>0.9){fallen=true;fallT=0}
+    }
+    if(Math.abs(theta)>1.35){fallen=true;fallT=0}
+  }else{
+    fallT+=dt;theta+=Math.sign(theta||1)*dt*2.5;
+    if(fallT>1.6){resetBird(true)}
+  }
+  drawBal();setStatus();
+  requestAnimationFrame(simLoop);
+}
+function resetBird(nudge){fallen=false;fallT=0;theta=nudge?0.06:0;omega=0}
+document.querySelectorAll('#wingSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#wingSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');alpha=+b.dataset.a;resetBird(true)});
+$('clipR').onchange=$('clipL').onchange=()=>{if(fallen)resetBird(false)};
+$('push').onclick=()=>{if(!fallen)omega+=0.9};
+$('reset').onclick=()=>resetBird(false);
+resetBird(false);requestAnimationFrame(simLoop);
+
+window.__debug={go,buildFrame,RUNS,STEPS,view,set:(p,t)=>{playing=null;phase=p;phaseT=t}};
+</script>
+</body>
+</html>
