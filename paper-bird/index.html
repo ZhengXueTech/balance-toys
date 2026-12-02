@@ -20,6 +20,8 @@ h2{font-size:20px;margin:0 0 10px}
 svg.fig{width:100%;height:auto;display:block;border-radius:14px;background:#e9efe5}
 #fold3d{width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#e9efe5;cursor:grab}
 #fold3d canvas{display:block}
+#bal3d{width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#e9efe5;cursor:grab;touch-action:none}#bal3d canvas{display:block}
+.tag3d{position:absolute;font-size:13px;font-weight:700;color:#1f2d25;pointer-events:none;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff}.tag3d.red{color:#d9542b}
 #cap3d{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(217,84,43,.92);color:#fff;font-size:15px;padding:5px 12px;border-radius:20px;white-space:nowrap;pointer-events:none}
 .viewbtn{position:absolute;right:10px;top:10px;font-size:13px;padding:5px 10px;background:rgba(255,255,255,.9)}
 .hint3d{position:absolute;right:12px;bottom:-22px;font-size:12px;color:var(--muted)}
@@ -104,8 +106,8 @@ footer a{color:var(--muted)}
     <h2>平衡實驗：為什麼翅膀要往下？</h2>
     <div class="stage">
       <div class="view">
-        <svg id="bal" class="fig" viewBox="-20 -14 40 30" aria-label="平衡鳥正面示意"></svg>
-        <div class="badge">從正面看</div>
+        <div id="bal3d" aria-label="平衡鳥正面立體示意"></div><button id="balReset" class="viewbtn">↺ 回到正面</button><span class="tag3d" id="tagPivot">支點</span><span class="tag3d red" id="tagCg">重心</span>
+        <div class="badge">拖曳可旋轉</div>
       </div>
       <div>
         <div class="explain">鳥嘴頂在指尖上，<b>指尖就是支點</b>。紅點是整隻鳥的<b>重心</b>。重心在支點<b>正下方</b>，推一下會自己晃回來；重心跑到支點上方，鳥就會翻倒。</div>
@@ -329,13 +331,22 @@ function tuckFolds(state){
 const box=document.getElementById('fold3d');
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+// [FIX 27] 更立體：開陰影、桌面接影子、斜角看
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 box.appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color('#e9efe5');
 const camera=new THREE.PerspectiveCamera(32,4/3,0.1,800);
-scene.add(new THREE.HemisphereLight(0xffffff,0x8a9a8e,0.78));
-const sun=new THREE.DirectionalLight(0xffffff,0.5);sun.position.set(-10,30,18);scene.add(sun);
-const table=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshLambertMaterial({color:0xdde7d8}));
-table.rotation.x=-Math.PI/2;table.position.y=-0.05;scene.add(table);
+scene.add(new THREE.HemisphereLight(0xffffff,0x6f7f74,0.55));
+const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(-12,30,14);scene.add(sun);scene.add(sun.target);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.02;sun.shadow.radius=4;
+{const c=sun.shadow.camera;c.left=-25;c.right=25;c.top=25;c.bottom=-25;c.near=1;c.far=90;}
+// [FIX 28] 桌面改成綠色切割墊（跟老師拍的照片一樣），白紙和藍色印刷面才看得出立體
+const matTex=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
+  g.fillStyle='#2f6650';g.fillRect(0,0,512,512);g.strokeStyle='rgba(235,245,235,.55)';
+  for(let i=0;i<=16;i++){const x=i*32;g.lineWidth=(i%5===0)?2.2:1;g.beginPath();g.moveTo(x,0);g.lineTo(x,512);g.stroke();g.beginPath();g.moveTo(0,x);g.lineTo(512,x);g.stroke();}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(25,25);t.anisotropy=4;return t})();
+const table=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshLambertMaterial({map:matTex}));
+table.rotation.x=-Math.PI/2;table.position.y=-0.05;table.receiveShadow=true;scene.add(table);
 const COL0=new THREE.Color(FRONT),COL1=new THREE.Color(BACK);
 // 紙（固定容量，每幀只改頂點，不新增物件）
 const MAXT=8000,MAXE=16000,MAXR=4000;
@@ -348,7 +359,7 @@ const PAPER_W='#f6f3ea', PAPER_P='#8fc0e6';
 const pMatOpt={polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
 const paperBack=new THREE.Mesh(pGeo,new THREE.MeshLambertMaterial({...pMatOpt,color:PAPER_P,side:THREE.FrontSide}));
 const paperFront=new THREE.Mesh(pGeo,new THREE.MeshLambertMaterial({...pMatOpt,color:PAPER_W,side:THREE.BackSide}));
-paperBack.frustumCulled=false;paperFront.frustumCulled=false;scene.add(paperBack);scene.add(paperFront);
+paperBack.frustumCulled=false;paperFront.frustumCulled=false;paperBack.castShadow=paperFront.castShadow=true;scene.add(paperBack);scene.add(paperFront);
 const eGeo=new THREE.BufferGeometry(),ePos=new Float32Array(MAXE*6);eGeo.setAttribute('position',new THREE.BufferAttribute(ePos,3));
 const edges=new THREE.LineSegments(eGeo,new THREE.LineBasicMaterial({color:0x2f6b3a}));edges.frustumCulled=false;scene.add(edges);
 const rGeo=new THREE.BufferGeometry(),rPos=new Float32Array(MAXR*6);rGeo.setAttribute('position',new THREE.BufferAttribute(rPos,3));
@@ -623,6 +634,10 @@ function upload(F){
       for(let j=0;j<3;j++){const o=tv*9+j*3;pPos[o]=tri[j][0];pPos[o+1]=tri[j][1];pPos[o+2]=tri[j][2];pCol[o]=col.r;pCol[o+1]=col.g;pCol[o+2]=col.b}
       tv++;
     }
+    // [FIX 29] 紙的厚度：每條外框往下補一圈側邊，斜看時看得到紙的邊
+    for(let i=0;i<P.length&&tv<MAXT-2;i++){if(p.ed&&!p.ed.includes(i))continue;const a=P[i],c=P[(i+1)%P.length],TH=0.045;
+      const a2=[a[0],a[1]-TH,a[2]],c2=[c[0],c[1]-TH,c[2]];
+      for(const tri of [[a,c,c2],[a,c2,a2]]){for(let j=0;j<3;j++){const o=tv*9+j*3;pPos[o]=tri[j][0];pPos[o+1]=tri[j][1];pPos[o+2]=tri[j][2]}tv++}}
     for(let i=0;i<P.length&&ev<MAXE;i++){if(p.ed&&!p.ed.includes(i))continue;const a=P[i],c=P[(i+1)%P.length];const o=ev*6;ePos[o]=a[0];ePos[o+1]=a[1]+0.004;ePos[o+2]=a[2];ePos[o+3]=c[0];ePos[o+4]=c[1]+0.004;ePos[o+5]=c[2];ev++}
     for(const q of P){b[0]=Math.min(b[0],q[0]);b[1]=Math.min(b[1],q[1]);b[2]=Math.min(b[2],q[2]);b[3]=Math.max(b[3],q[0]);b[4]=Math.max(b[4],q[1]);b[5]=Math.max(b[5],q[2])}
   }
@@ -637,7 +652,7 @@ function upload(F){
   cgBall.visible=!!F.cg;if(F.cg)cgBall.position.set(...F.cg);
   pivotBall.visible=!!F.pivot;if(F.pivot)pivotBall.position.set(...F.pivot);
   fingerGrp.visible=!!F.finger;fingerGrp.position.set(0,HANG-0.9,0);
-  table.visible=false;
+  table.visible=!F.finger; table.position.y=Math.min(-0.05,b[1]-0.05); // 平放的步驟才顯示桌面（接影子）
   cap.textContent=F.label||'';cap.style.display=F.label?'block':'none';
   return b;
 }
@@ -649,7 +664,7 @@ function viewFor(i){
   if(i>0&&R.mode3d&&R.mode3d!=='fold'&&R.mode3d!=='beak')return {pitch:0.25,yaw:Math.PI-0.45}; // 從手指另一側看，手指不會擋住鳥
   if(i>0&&R.mode3d)return {pitch:0.85,yaw:-0.4};
   if(STEPS[i].fin)return {pitch:0.75,yaw:-0.5*STEPS[i].fin}; // [FIX 1] 斜角看，立起來的那片才看得清楚
-  return {pitch:1.0,yaw:0};
+  return {pitch:0.82,yaw:-0.3};
 }
 function aim(bnds){
   const cx3=(bnds[0]+bnds[3])/2,cy3=(bnds[1]+bnds[4])/2,cz3=(bnds[2]+bnds[5])/2;
@@ -740,7 +755,6 @@ view.yaw=view.tYaw;view.pitch=view.tPitch;view.dist=view.tDist;view.tx=view.tTx;
 animate();
 
 /* ========== 平衡實驗（正面看） ========== */
-const bal=document.getElementById('bal');
 const W_LEN=11, M_WING=1.0, M_TIP=0.35, M_CLIP=0.9, M_BODY=0.25;
 let alpha=38, theta=0, omega=0, fallen=false, fallT=0;
 function bodyMasses(){
@@ -757,40 +771,64 @@ function bodyMasses(){
 }
 function cgOf(ms){let M=0,x=0,y=0,I=0;for(const q of ms){M+=q.m;x+=q.m*q.x;y+=q.m*q.y;I+=q.m*(q.x*q.x+q.y*q.y)}return {M,x:x/M,y:y/M,I}}
 function rot(x,y,t){return [x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)]}
-function bel(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||bal).appendChild(e);return e}
+// [FIX 30] 平衡實驗改成立體：配色、紙厚度、光影和上方摺紙動畫一致。物理（正面擺動）不變。
+//  場景物件開場一次建好；翅膀角度、迴紋針改變時只更新位置，不在迴圈裡新增物件。
+const balBox=document.getElementById('bal3d');
+const bR=new THREE.WebGLRenderer({antialias:true});bR.setPixelRatio(Math.min(2,window.devicePixelRatio||1));balBox.appendChild(bR.domElement);
+const bS=new THREE.Scene();bS.background=new THREE.Color('#e9efe5');
+const bC=new THREE.PerspectiveCamera(30,4/3,0.1,300);// [FIX 31] 平衡實驗也能轉視角：拖曳旋轉、滾輪／雙指縮放（r128 沒有 OrbitControls，自己寫）
+const bView={yaw:0.09,pitch:0.32,dist:47,tYaw:0.09,tPitch:0.32,tDist:47,T:new THREE.Vector3(0,-3,0)};
+function bCam(){bView.yaw+=(bView.tYaw-bView.yaw)*0.2;bView.pitch+=(bView.tPitch-bView.pitch)*0.2;bView.dist+=(bView.tDist-bView.dist)*0.2;
+  const cp=Math.cos(bView.pitch);bC.position.set(bView.T.x+bView.dist*cp*Math.sin(bView.yaw),bView.T.y+bView.dist*Math.sin(bView.pitch),bView.T.z+bView.dist*cp*Math.cos(bView.yaw));bC.lookAt(bView.T)}
+bCam();
+bS.add(new THREE.HemisphereLight(0xffffff,0x7d8a80,0.65));{const L=new THREE.DirectionalLight(0xffffff,0.7);L.position.set(-8,20,25);bS.add(L)}
+const bMat=c=>new THREE.MeshLambertMaterial({color:c});
+const mPrint=bMat(PAPER_P),mTip=bMat('#5d8fbd'),mWhite=bMat(PAPER_W);
+// 手指（從後方伸過來，指尖頂住鳥嘴）
+{const f=bMat(0xf1c9a5);const c=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.5,24,24),f);c.rotation.x=Math.PI/2;c.position.set(0,-1.4,-12.2);bS.add(c);
+ const t=new THREE.Mesh(new THREE.SphereGeometry(1.4,24,16),f);t.position.set(0,-1.4,-0.2);bS.add(t)}
+const bird=new THREE.Group();bS.add(bird);
+const WZ=2.4,WD=4.2;           // 翅膀前後位置與寬度
+const wings=[-1,1].map(sx=>{
+  const g=new THREE.Group();
+  const plate=new THREE.Mesh(new THREE.BoxGeometry(W_LEN,0.16,WD),mPrint);plate.position.set(W_LEN/2,0,0);g.add(plate);
+  const edge=new THREE.LineSegments(new THREE.EdgesGeometry(plate.geometry),new THREE.LineBasicMaterial({color:0x2f6b3a}));edge.position.copy(plate.position);g.add(edge);
+  const tip=new THREE.Mesh(new THREE.BoxGeometry(W_LEN*0.14,0.42,WD*0.9),mTip);tip.position.set(W_LEN*0.93,-0.05,0);g.add(tip);  // 翼尖配重（多塞的幾層紙）
+  const clip=new THREE.Mesh(new THREE.TorusGeometry(0.75,0.12,8,20),bMat(0x8a979f));clip.scale.set(0.8,1.7,1);clip.position.set(W_LEN*0.98,-0.9,WD/2+0.1);g.add(clip);
+  g.position.z=WZ;bird.add(g);return {g,sx,clip};
+});
+{const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(1.1,-1.8);sh.lineTo(0,-3);sh.lineTo(-1.1,-1.8);sh.lineTo(0,0);
+ const body=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.25,bevelEnabled:false}),mWhite);body.position.z=WZ+WD/2-0.1;bird.add(body)}
+const cgBall2=new THREE.Mesh(new THREE.SphereGeometry(0.6,20,14),bMat(0xd9542b));bird.add(cgBall2);
+const pivot2=new THREE.Mesh(new THREE.SphereGeometry(0.45,16,12),bMat(0x1f2d25));pivot2.position.set(0,0,0.9);bS.add(pivot2);
+{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,12,WZ+WD/2+0.6),new THREE.Vector3(0,-16,WZ+WD/2+0.6)]);
+ const ln=new THREE.Line(g,new THREE.LineDashedMaterial({color:0x7a8a80,dashSize:0.6,gapSize:0.45}));ln.computeLineDistances();bS.add(ln)}
+function placeWings(){const a=alpha*Math.PI/180;
+  for(const w of wings){w.g.rotation.set(0,0,0);w.g.scale.set(w.sx,1,1);w.g.rotation.z=w.sx>0?-a:a;
+    w.clip.visible=w.sx>0?$('clipR').checked:$('clipL').checked;}}
+function resizeBal(){const w=balBox.clientWidth||400,h=balBox.clientHeight||300;bR.setSize(w,h,false);bR.domElement.style.width='100%';bR.domElement.style.height='100%';bC.aspect=w/h;bC.updateProjectionMatrix()}
+window.addEventListener('resize',resizeBal);resizeBal();
+const tagP=document.getElementById('tagPivot'),tagC=document.getElementById('tagCg'),_v=new THREE.Vector3();
+function putTag(el,v,dx){_v.copy(v).project(bC);const w=balBox.clientWidth,h=balBox.clientHeight;el.style.left=((_v.x+1)/2*w+dx)+'px';el.style.top=((1-_v.y)/2*h-9)+'px'}
+{const el=bR.domElement,pts=new Map();let pinch=0;el.style.touchAction='none';
+ el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);balBox.style.cursor='grabbing'});
+ el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);
+   if(pts.size===1){bView.tYaw-=(e.clientX-o[0])*0.008;bView.tPitch=Math.max(-1.2,Math.min(1.45,bView.tPitch+(e.clientY-o[1])*0.008))}
+   pts.set(e.pointerId,[e.clientX,e.clientY]);
+   if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)bView.tDist=Math.max(18,Math.min(110,bView.tDist*pinch/d));pinch=d}});
+ const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;balBox.style.cursor='grab'};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('wheel',e=>{e.preventDefault();bView.tDist=Math.max(18,Math.min(110,bView.tDist*(e.deltaY>0?1.1:0.9)))},{passive:false});
+ document.getElementById('balReset').onclick=()=>{bView.tYaw=0.09;bView.tPitch=0.32;bView.tDist=47};}
 function drawBal(){
-  bal.innerHTML='';
-  bel('rect',{x:-30,y:-30,width:60,height:60,fill:'#e9efe5'});
-  // 手指
-  bel('path',{d:'M-1.4,17 L-1.4,1.2 Q-1.4,-0.1 0,-0.1 Q1.4,-0.1 1.4,1.2 L1.4,17Z',fill:'#f1c9a5',stroke:'#c89a74','stroke-width':0.1});
-  const ms=bodyMasses(),cg=cgOf(ms);
-  const g=bel('g',{transform:`translate(0,${fallen?fallT*fallT*14:0}) rotate(${(theta*180/Math.PI).toFixed(2)})`});
-  const a=alpha*Math.PI/180;
-  for(const sx of [-1,1]){
-    const ex=sx*Math.cos(a)*W_LEN, ey=Math.sin(a)*W_LEN;
-    const nx=-Math.sin(a)*sx, ny=Math.cos(a);
-    const w0=0.6,w1=1.9;
-    const pts=[[0,0],[ex,ey],[ex+nx*w1,ey+ny*w1],[nx*w0,ny*w0]];
-    bel('path',{d:'M'+pts.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join('L')+'Z',fill:FRONT,stroke:EDGE,'stroke-width':0.12,'stroke-linejoin':'round'},g);
-    // 翼尖配重
-    const tx=sx*Math.cos(a)*W_LEN*0.9, ty=Math.sin(a)*W_LEN*0.9;
-    bel('path',{d:`M${tx},${ty}L${ex},${ey}L${ex+nx*w1},${ey+ny*w1}Z`,fill:'#4f9a55',stroke:EDGE,'stroke-width':0.1},g);
-    const clipOn=sx>0?$('clipR').checked:$('clipL').checked;
-    if(clipOn){
-      const cx=ex+nx*0.9,cy=ey+ny*0.9+0.6;
-      bel('rect',{x:cx-0.55,y:cy-1.3,width:1.1,height:2.6,rx:0.5,fill:'none',stroke:'#7d8a92','stroke-width':0.28},g);
-      bel('rect',{x:cx-0.25,y:cy-0.8,width:0.5,height:1.8,rx:0.25,fill:'none',stroke:'#7d8a92','stroke-width':0.2},g);
-    }
-  }
-  bel('path',{d:'M0,0 L1.1,1.8 L0,3 L-1.1,1.8Z',fill:BACK,stroke:EDGE,'stroke-width':0.12},g);
-  // 重心
-  bel('circle',{cx:cg.x,cy:cg.y,r:0.62,fill:RED,stroke:'#fff','stroke-width':0.15},g);
-  // 鉛垂線與支點
-  bel('line',{x1:0,y1:-12,x2:0,y2:14,stroke:'#7a8a80','stroke-width':0.08,'stroke-dasharray':'0.5 0.4'});
-  bel('circle',{cx:0,cy:0,r:0.45,fill:'#1f2d25'});
-  const t1=bel('text',{x:0.9,y:-0.9,'font-size':1.25,fill:'#1f2d25','font-family':'sans-serif'});t1.textContent='支點';
-  const wc=rot(cg.x,cg.y,theta);
-  const t2=bel('text',{'text-anchor':'end',x:wc[0]-1.0,y:wc[1]+(fallen?fallT*fallT*14:0)+0.45,'font-size':1.25,fill:RED,'font-family':'sans-serif'});t2.textContent='重心';
+  bCam();
+  placeWings();
+  const ms=bodyMasses(),cg=cgOf(ms),drop=fallen?fallT*fallT*14:0;
+  bird.rotation.z=-theta;bird.position.y=-drop;
+  cgBall2.position.set(cg.x,-cg.y,WZ+WD/2+0.6);
+  bR.render(bS,bC);
+  putTag(tagP,pivot2.position,12);
+  cgBall2.getWorldPosition(_v);putTag(tagC,_v.clone(),-46);
 }
 function setStatus(){
   const cg=cgOf(bodyMasses());const st=$('status');
