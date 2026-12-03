@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>平衡大挑戰</title>
+<meta name="description" content="找重心、摺紙平衡鳥、雷切老鷹平衡鳥的互動課程：上課投影與回家自學都能用。">
+<link rel="icon" href="img/logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2B1D14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F0E6;--wood:#EFE3D0;--card:#FFFDF8;--ink:#2B1D14;--soft:#5E4A3A;--line:#D9C7AE;
+  --dark:#2B1D14;--dark2:#3A2A1F;--cream:#E9DCC8;--red:#B8402C;--peach:#E9A07F;--green:#1E7A55;--mint:#7FD3AE;--gold:#E3A33B;
+  --fs:clamp(17px,1.25vw + 8px,26px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#2B1D14;--wood:#33241A;--card:#3A2A1F;--ink:#F6F0E6;--soft:#E9DCC8;--line:#5E4A3A;--red:#F2A58C;--green:#7FD3AE}}
+:root[data-theme="dark"]{--paper:#2B1D14;--wood:#33241A;--card:#3A2A1F;--ink:#F6F0E6;--soft:#E9DCC8;--line:#5E4A3A;--red:#F2A58C;--green:#7FD3AE}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;font-size:var(--fs);line-height:1.6}
+img{max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit}
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--dark);color:#F6F0E6;font-size:16px}
+.bar img{width:32px;height:32px;border-radius:8px;background:#fff}
+.bar b{font-size:18px;white-space:nowrap}
+.bar .sp{flex:1}
+.net{font-size:13px;padding:3px 10px;border-radius:999px;background:#3A2A1F;color:#E9DCC8;white-space:nowrap}
+.net.ok{background:#1E7A55;color:#fff}.net.off{background:#E9A07F;color:#2B1D14}
+.bar button,.bar a.btn{background:transparent;color:#F6F0E6;border:1.5px solid #6b5544;border-radius:999px;padding:5px 14px;cursor:pointer;white-space:nowrap;text-decoration:none;font-size:15px}
+.bar button[aria-pressed="true"]{background:var(--peach);color:#2B1D14;border-color:var(--peach)}
+.bar .prog{height:4px;position:absolute;left:0;bottom:0;background:var(--peach);width:0;transition:width .3s}
+#toc{position:fixed;z-index:30;top:52px;right:12px;width:min(340px,calc(100vw - 24px));max-height:75vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 12px 40px #0004;display:none;font-size:16px}
+#toc.open{display:block}
+#toc a{display:block;padding:6px 10px;border-radius:8px;text-decoration:none}
+#toc a:hover{background:var(--wood)}
+#toc .g{font-size:13px;color:var(--soft);padding:8px 10px 2px;font-weight:700}
+/* sections */
+section{position:relative;padding:56px 16px 64px;border-bottom:1px solid var(--line)}
+section>.in{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+section.wood{background:var(--wood)}
+section.dark{background:var(--dark);color:#F6F0E6;--ink:#F6F0E6;--soft:#E9DCC8;--card:#3A2A1F;--line:#5E4A3A;--red:#F2A58C;--green:#7FD3AE;--wood:#33241A}
+.eyebrow{margin:0;font-size:.8em;font-weight:700;letter-spacing:.08em;color:var(--red)}
+h1{margin:0;font-size:clamp(44px,6vw,104px);font-weight:900;line-height:1.1}
+h2{margin:0;font-size:clamp(28px,3.2vw,54px);font-weight:900;line-height:1.25}
+h3{margin:0 0 6px;font-size:1.15em;font-weight:900}
+p{margin:0}
+.lead{font-size:1.15em;color:var(--soft)}
+.row{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1 1 320px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:var(--card);border-radius:20px;padding:24px;border-top:6px solid var(--red);box-shadow:0 2px 0 var(--line)}
+.dark .card{box-shadow:none}
+.card .num{font-size:2.4em;font-weight:900;color:var(--red);line-height:1.1;margin:0 0 4px}
+.card p{color:var(--soft)}
+.photo{border-radius:24px;width:100%;height:auto;object-fit:cover;display:block}
+.statement{font-size:clamp(36px,4.6vw,80px);font-weight:900;line-height:1.2}
+.statement span{color:var(--peach)}
+.qr{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;flex:0 0 auto}
+.qr img{width:clamp(160px,18vw,280px);height:auto;border-radius:12px;background:#fff;padding:6px}
+.qr a{font-weight:700}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.seg{background:var(--card);border-radius:16px;padding:16px;border-top:6px solid var(--soft)}
+.seg.hot{background:var(--dark);color:#F6F0E6;border-top-color:var(--peach)}
+.seg .tm{font-size:.75em;font-weight:700;color:var(--red)}
+.seg.hot .tm{color:var(--peach)}
+.seg h3{font-size:1.05em;margin:4px 0}
+.seg .ds{font-size:.75em;color:var(--soft)}
+.seg.hot .ds{color:#E9DCC8}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.steps figure{margin:0;background:var(--card);border-radius:16px;overflow:hidden}
+.steps img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover}
+.steps figcaption{padding:8px 12px;font-weight:700;font-size:.85em}
+.steps figcaption span{color:var(--red);font-weight:900;margin-right:6px}
+.tips{background:var(--card);border-radius:16px;padding:18px 24px;border-left:8px solid var(--green)}
+.credit{font-size:.7em;color:var(--soft)}
+/* reveal & vote */
+.ask{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.dark .chip[aria-pressed="true"]{background:var(--peach);border-color:var(--peach);color:#2B1D14}
+.chip .n{display:inline-block;min-width:1.6em;margin-left:6px;padding:0 6px;border-radius:999px;background:#0001}
+.btn{border:none;background:var(--red);color:#fff;border-radius:999px;padding:10px 22px;font-weight:900;cursor:pointer}
+.dark .btn{background:var(--peach);color:#2B1D14}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.in>.btn{align-self:flex-start}
+#g3svg{max-width:560px}
+.btn:disabled{opacity:.45;cursor:default}
+.answer{display:none;background:var(--card);border-radius:16px;padding:18px 22px;border-left:8px solid var(--peach)}
+.answer.show{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* notes */
+.note{display:none;margin-top:8px;padding:14px 18px;border-radius:14px;background:#FFF4CC;color:#3a2a10;font-size:.75em;border:1px dashed #c9a640}
+body.notes .note{display:block}
+.note::before{content:"老師備註　";font-weight:900}
+/* games */
+.game{background:var(--card);border-radius:24px;padding:18px;border:2px solid var(--line)}
+.game svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px}
+.ctl label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.85em}
+.ctl input[type=range]{width:min(220px,50vw);accent-color:var(--red)}
+.meter{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:.8em}
+.meter .tr{height:16px;background:var(--wood);border-radius:999px;overflow:hidden}
+.meter .fill{height:100%;background:var(--red);width:50%;transition:width .08s}
+.meter .fill.r{background:var(--green)}
+.status{font-weight:900;font-size:1em;min-height:1.6em}
+.status.good{color:var(--green)}.status.bad{color:var(--red)}
+/* challenge board */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.team{background:var(--card);border-radius:16px;padding:14px;border-top:6px solid var(--soft);display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.team.ok{border-top-color:var(--green)}.team.run{border-top-color:var(--peach)}
+.team .big{font-size:2.2em;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.team .rec{font-size:.75em;color:var(--soft)}
+.team .b2{display:flex;gap:6px;flex-wrap:wrap}
+.team .btn{padding:6px 14px;font-size:.8em}
+/* timer */
+#timer{position:fixed;right:14px;bottom:14px;z-index:25;background:var(--dark);color:#F6F0E6;border-radius:20px;padding:10px 14px;display:none;align-items:center;gap:8px;box-shadow:0 10px 30px #0005;font-size:15px}
+#timer.open{display:flex}
+#timer .t{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center}
+#timer.done .t{color:var(--peach);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+#timer button{background:#3A2A1F;color:#F6F0E6;border:1px solid #6b5544;border-radius:10px;padding:4px 9px;cursor:pointer}
+footer.site{padding:28px 16px;text-align:center;font-size:14px;color:var(--soft)}
+/* present mode */
+body.present{font-size:clamp(18px,1.15vw + 0.9vh,34px)}
+body.present section{min-height:100vh;min-height:100dvh;display:flex;align-items:center;padding:40px 4vw 56px;scroll-snap-align:start}
+body.present section>.in{max-width:1500px;width:100%}
+html:has(body.present){scroll-snap-type:y proximity}
+body.present .bar{position:fixed;left:0;right:0;opacity:.0;transition:opacity .3s}
+body.present .bar:hover,body.present .bar:focus-within{opacity:1}
+body.present .pg{display:block}
+.pg{display:none;position:absolute;right:20px;bottom:14px;font-size:14px;color:var(--soft)}
+@media (max-width:640px){section{padding:40px 16px 48px}.bar .hide-s{display:none}}
+@media print{.bar,#timer,#toc{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <img src="img/logo.png" alt="">
+  <b>平衡大挑戰</b>
+  <span class="sp"></span>
+  <span class="net" id="net" title="開過一次之後，沒有網路也能打開">準備離線…</span>
+  <button id="bPresent" aria-pressed="false" title="投影模式（鍵盤 ← → 翻頁）">投影模式</button>
+  <button id="bNotes" aria-pressed="false" class="hide-s">老師備註</button>
+  <button id="bTimer" class="hide-s">計時器</button>
+  <button id="bToc">目錄</button>
+  <div class="prog" id="prog"></div>
+</header>
+<nav id="toc" aria-label="目錄"></nav>
+
+<main>
+<!-- 1 -->
+<section id="cover" class="dark" data-g="開場">
+<div class="in"><div class="row">
+<div style="display:flex;flex-direction:column;gap:22px">
+<p class="eyebrow">平衡主題課程・90 分鐘</p>
+<h1>平衡大挑戰</h1>
+<p class="lead">一張紙、一隻木頭老鷹，<br>讓牠站上你的指尖。</p>
+<div style="display:flex;gap:16px;align-items:center"><img src="img/logo.png" alt="中正國中科技中心標誌" style="width:84px;height:84px;border-radius:16px;background:#fff"><p style="font-size:.85em;color:#E9DCC8">新北市立中正國民中學<br>自造教育及科技中心</p></div>
+</div>
+<img class="photo" src="img/eagle-painted.jpg" alt="彩繪的木製老鷹平衡鳥站在支柱上" style="max-width:620px;aspect-ratio:1">
+</div>
+<aside class="note">開場 2 分鐘：自我介紹，說明今天的主題是「平衡」。先拿一隻做好的老鷹放在手指上，問大家：牠為什麼不會掉？今天結束前，每個人都會知道答案，而且帶兩隻鳥回家。投影時按 → 或空白鍵翻頁，按 F 全螢幕，按 N 開關備註，按 T 開計時器。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 2 -->
+<section id="center" class="wood" data-g="開場">
+<div class="in">
+<p class="eyebrow">認識我們</p>
+<h2>新北市立中正國民中學自造教育及科技中心</h2>
+<p class="lead">新北市的區域科技教育基地，服務約 27 所學校的學生與老師，讓每個孩子都能把想法親手做出來。</p>
+<div class="cards">
+<div class="card"><h3>區域科技教育基地</h3><p>為鄰近國中小開設科技課程、學生營隊與教師研習。</p></div>
+<div class="card"><h3>競賽培訓</h3><p>無人機足球、PowerTech、IEYI、AI 智慧車。</p></div>
+<div class="card"><h3>創客社與自主學習</h3><p>雷射切割機、3D 列印機、無人機，假日團練與自主練習。</p></div>
+<div class="card"><h3>自主研發教材</h3><p>今天的平衡鳥，就是中心自己設計的平衡科學玩具。</p></div>
+</div>
+<aside class="note">約 2 分鐘，簡短介紹就好。重點放在最後一張：平衡鳥是中心自己設計、自己雷切的教材，設計檔也公開分享。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 3 -->
+<section id="plan" data-g="開場">
+<div class="in">
+<p class="eyebrow">今天的流程・90 分鐘</p>
+<h2>先找重心，再做紙鳥和木頭老鷹</h2>
+<div class="tl">
+<div class="seg"><p class="tm">0–5 分</p><h3>開場</h3><p class="ds">認識我們</p></div>
+<div class="seg"><p class="tm">5–15 分</p><h3>找重心</h3><p class="ds">手指找重心、挑戰掃把</p></div>
+<div class="seg"><p class="tm">15–25 分</p><h3>摺小鳥</h3><p class="ds">A4 紙條，每人一隻</p></div>
+<div class="seg hot"><p class="tm">25–35 分</p><h3>小組大鳥</h3><p class="ds">三人合力摺大鳥</p></div>
+<div class="seg"><p class="tm">35–48 分</p><h3>拆件・上色</h3><p class="ds">畫出你的老鷹</p></div>
+<div class="seg"><p class="tm">48–60 分</p><h3>組裝</h3><p class="ds">跟著 3D 動畫組</p></div>
+<div class="seg"><p class="tm">60–70 分</p><h3>調平衡</h3><p class="ds">轉羽毛找平衡</p></div>
+<div class="seg hot"><p class="tm">70–80 分</p><h3>平衡挑戰</h3><p class="ds">誰撐最久？</p></div>
+<div class="seg"><p class="tm">80–90 分</p><h3>合照</h3><p class="ds">收拾、帶回家</p></div>
+</div>
+<aside class="note">讓大家知道今天會做什麼、做到幾點。強調：今天會帶兩隻鳥回家；中間有小組大鳥挑戰、最後有平衡挑戰，所以每段都要跟上進度。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 4 hook -->
+<section id="hook" class="dark" data-g="找重心">
+<div class="in">
+<p class="eyebrow">暖身・找重心挑戰・約 8 分鐘</p>
+<h2>兩根手指慢慢靠近，會在哪裡碰頭？</h2>
+<div class="cards">
+<div class="card"><p class="num">1</p><h3>兩端撐起</h3><p>兩手食指伸直，從物品的兩端把它平平撐起來。</p></div>
+<div class="card"><p class="num">2</p><h3>慢慢往中間靠</h3><p>兩根手指慢慢往中央移動，東西不會掉。</p></div>
+<div class="card"><p class="num">?</p><h3>猜猜看</h3><p>手指會在哪裡碰頭？換一個一邊比較重的東西，碰頭的地方會變嗎？</p></div>
+</div>
+<p class="lead">試試看：筆、有蓋的筆、尺黏一塊橡皮擦、雨傘……最後挑戰<b style="color:var(--peach)">掃把</b>。</p>
+<div>
+<p style="font-weight:900;margin-bottom:10px">投票：掃把的平衡點在哪裡？（點一下＋1 票）</p>
+<div class="ask" id="vote">
+<button class="chip" data-v="0">正中間<span class="n">0</span></button>
+<button class="chip" data-v="1">偏刷毛<span class="n">0</span></button>
+<button class="chip" data-v="2">偏握柄<span class="n">0</span></button>
+<button class="btn ghost" id="voteReset" style="color:#F6F0E6">歸零</button>
+</div>
+</div>
+<aside class="note">這頁只問問題，不講答案。每人先拿一支筆試，再換不對稱的東西（有蓋的筆、尺加橡皮擦），讓大家發現會合點偏向比較重的那一端。最後請一位同學上台挑戰掃把，先讓全班投票。下一頁可以用模擬遊戲再跑一次，看看手指為什麼會這樣移動。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 5 game1 -->
+<section id="g1" class="wood" data-g="找重心">
+<div class="in">
+<p class="eyebrow">小遊戲 1・兩指找重心</p>
+<h2>手指為什麼會停在那裡？</h2>
+<p class="lead">先點一下物品，插旗子猜猜手指會在哪裡碰頭，再按「開始靠攏」。</p>
+<div class="game">
+<div class="ask" id="g1obj">
+<button class="chip" data-o="pencil" aria-pressed="true">鉛筆</button>
+<button class="chip" data-o="pen">有蓋的筆</button>
+<button class="chip" data-o="ruler">尺＋橡皮擦</button>
+<button class="chip" data-o="broom">掃把</button>
+</div>
+<svg id="g1svg" viewBox="0 0 1000 300" aria-label="兩根手指撐住物品的模擬圖"></svg>
+<div class="meter" id="g1meter">
+<span>左手撐</span><div class="tr"><div class="fill" id="g1L"></div></div><span id="g1Lt">50%</span>
+<span>右手撐</span><div class="tr"><div class="fill r" id="g1R"></div></div><span id="g1Rt">50%</span>
+</div>
+<div class="ctl">
+<button class="btn" id="g1go">開始靠攏</button>
+<button class="btn ghost" id="g1reset">重來</button>
+<label><input type="checkbox" id="g1show"> 顯示重心</label>
+</div>
+<p class="status" id="g1st" aria-live="polite"></p>
+</div>
+<button class="btn" data-reveal="g1ans">看原理</button>
+<div class="answer" id="g1ans"><b>撐比較多重量的手指，摩擦力比較大，會停住；撐比較少的那根就會滑動。</b>滑的那根越靠近重心，撐的重量就越多，最後換它停住、另一根開始滑。兩根手指輪流前進，最後一定在重心碰頭。</div>
+<aside class="note">讓學生先插旗猜，再按開始。看上面的長條：撐比較少的那一邊在動。掃把的旗子插在正中間的同學，會看到手指在偏刷毛的地方碰頭。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 6 fulcrum -->
+<section id="fulcrum" data-g="找重心">
+<div class="in">
+<p class="eyebrow">揭曉答案・什麼是重心</p>
+<h2>手指碰頭的地方，就是重心</h2>
+<div class="row">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="card"><h3>重心</h3><p>一個東西的重量，好像全部集中在這一點。撐住這一點，整個東西就撐得起來。</p></div>
+<div class="card"><h3>哪邊重，重心就偏哪邊</h3><p>筆蓋那端、掃把的刷毛端比較重，重心就靠近它們，不在正中間。</p></div>
+</div>
+<svg viewBox="0 0 760 440" aria-label="掃把示意圖：重心靠近刷毛那一端，手指撐在重心下方">
+<rect x="40" y="196" width="470" height="18" rx="9" fill="#C8955F"/>
+<path d="M500 180 L700 150 L720 260 L500 230 Z" fill="#E3A33B" stroke="#2B1D14" stroke-width="4" stroke-linejoin="round"/>
+<path d="M540 186 L550 226 M590 178 L605 236 M640 170 L660 246" stroke="#2B1D14" stroke-width="3"/>
+<line x1="530" y1="80" x2="530" y2="186" stroke="#B8402C" stroke-width="4" stroke-dasharray="10 8"/>
+<circle cx="530" cy="205" r="16" fill="#B8402C" stroke="#F6F0E6" stroke-width="4"/>
+<path d="M510 300 Q530 216 550 300 Z" fill="#E9C9A8" stroke="#2B1D14" stroke-width="4"/>
+<rect x="506" y="296" width="48" height="110" rx="20" fill="#E9C9A8" stroke="#2B1D14" stroke-width="4"/>
+<line x1="380" y1="300" x2="380" y2="340" stroke="#8a7462" stroke-width="3"/>
+<line x1="40" y1="320" x2="480" y2="320" stroke="#8a7462" stroke-width="3" stroke-dasharray="6 6"/>
+<text x="450" y="60" font-size="34" font-weight="900" fill="#B8402C">重心</text>
+<text x="300" y="372" font-size="24" fill="#8a7462">正中間在這</text>
+<text x="590" y="300" font-size="24" fill="#8a7462">刷毛比較重</text>
+</svg>
+</div>
+<div class="tips"><b>想一想：</b>從平衡點把掃把切成兩段，哪一段比較重？</div>
+<button class="btn" data-reveal="fulans">看答案</button>
+<div class="answer" id="fulans"><b>刷毛那一段比較重。</b>平衡靠的不是兩邊一樣重，而是「重量 × 到支點的距離」兩邊相等。刷毛段比較重但比較短，握柄段比較輕但比較長，所以剛好平衡。</div>
+<aside class="note">約 1 分鐘。先問大家剛剛手指都在哪裡碰頭，再揭曉：碰頭的地方就是重心。切兩段的問題可以留到最後合照前再揭曉。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 7 pivot -->
+<section id="pivot" class="wood" data-g="找重心">
+<div class="in">
+<p class="eyebrow">什麼是支點</p>
+<h2>撐住東西的那一點，叫做支點</h2>
+<div class="row">
+<svg viewBox="0 0 700 380" aria-label="蹺蹺板示意圖：中間的三角形是支點">
+<rect x="60" y="180" width="580" height="22" rx="8" fill="#C8955F" stroke="#2B1D14" stroke-width="4"/>
+<path d="M350 204 L300 330 L400 330 Z" fill="#4FB286" stroke="#2B1D14" stroke-width="4" stroke-linejoin="round"/>
+<rect x="250" y="330" width="200" height="16" rx="6" fill="#B9A891"/>
+<circle cx="130" cy="140" r="34" fill="#E9A07F" stroke="#2B1D14" stroke-width="4"/>
+<circle cx="570" cy="140" r="34" fill="#E9A07F" stroke="#2B1D14" stroke-width="4"/>
+<text x="420" y="300" font-size="34" font-weight="900" fill="#1E7A55">支點</text>
+</svg>
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="card"><h3>支點</h3><p>撐住（或吊住）東西、讓它可以繞著轉的那一點。</p></div>
+<div class="card"><h3>生活中的支點</h3><p>蹺蹺板中間、天平中間、你撐筆的手指，還有等一下平衡鳥的鳥嘴尖。</p></div>
+</div>
+</div>
+<div class="tips"><b>支點對準重心，東西就平衡。</b>祕訣：① 重心越低，越容易平衡；② 重心有支點撐住，比較容易維持平衡。</div>
+<aside class="note">約 1 分鐘。剛剛撐筆時你的手指就是支點。兩個祕訣先講，等做完紙鳥再回來驗證「重心低於支點最穩」。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 8 paper -->
+<section id="paper" data-g="摺紙平衡鳥">
+<div class="in">
+<p class="eyebrow">摺紙平衡鳥・每人一隻</p>
+<h2>一條紙，摺出站在指尖上的鳥</h2>
+<div class="row">
+<div style="display:flex;flex-direction:column;gap:18px">
+<div class="card"><h3>材料</h3><p>A4 沿長邊裁成 4 條，每人 1 條（約 5.2 × 29.7 公分）；尺 1 把壓摺痕。</p></div>
+<div class="card"><h3>規則</h3><p>不用剪刀、不用膠水，全部用摺的。約 7 分鐘摺完，接著做小實驗。</p></div>
+</div>
+<div class="qr"><a href="../paper-bird/"><img src="img/qr-paper.svg" alt="摺紙平衡鳥步驟動畫網頁 QR code"></a><a href="../paper-bird/">看摺法動畫 →</a><p class="credit">可以一步一步慢慢播</p></div>
+</div>
+<p class="credit">摺法參考：樹林文林公共托育中心暨親子館分享的影片。</p>
+<aside class="note">投影步驟動畫網頁，老師在台上同步摺，每一步等大家跟上再下一步。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 9 paper tip -->
+<section id="paper_tip" class="wood" data-g="摺紙平衡鳥">
+<div class="in">
+<p class="eyebrow">摺紙平衡鳥</p>
+<h2>三個最容易卡住的地方</h2>
+<div class="cards">
+<div class="card"><p class="num">1</p><h3>摺痕要壓緊</h3><p>用尺刮一下，紙才夠硬，翅膀不會軟掉。</p></div>
+<div class="card"><p class="num">2</p><h3>「收合」慢慢來</h3><p>順著斜摺痕倒下去，摺成箭頭形。卡住就舉手。</p></div>
+<div class="card"><p class="num">3</p><h3>翼尖要比鳥嘴低</h3><p>鳥嘴輕輕放上指尖，穩了再放手。</p></div>
+</div>
+<aside class="note">摺到一半時切到這頁。「收合」最多人卡住，老師示範時放慢，請先摺好的同學幫旁邊的人。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 10 game2 -->
+<section id="g2" data-g="摺紙平衡鳥">
+<div class="in">
+<p class="eyebrow">小遊戲 2・紙鳥小實驗・約 3 分鐘</p>
+<h2>翅膀怎麼擺，鳥才站得穩？</h2>
+<p class="lead">先用手上的紙鳥試，再用模擬器看看重心跑到哪裡。</p>
+<div class="game">
+<div class="ask" id="g2pre">
+<button class="chip" data-p="down" aria-pressed="true">翅膀往下</button>
+<button class="chip" data-p="flat">翅膀攤平</button>
+<button class="chip" data-p="clip">單邊夾迴紋針</button>
+</div>
+<svg id="g2svg" viewBox="0 0 600 400" aria-label="平衡鳥正面模擬圖"></svg>
+<div class="ctl">
+<label>翅膀往下 <input type="range" id="g2a" min="-20" max="60" value="40"> <span id="g2av">40°</span></label>
+<label>左翼迴紋針 <input type="range" id="g2l" min="0" max="2" value="0"> <span id="g2lv">0</span></label>
+<label>右翼迴紋針 <input type="range" id="g2r" min="0" max="2" value="0"> <span id="g2rv">0</span></label>
+<button class="btn" id="g2push">推一下</button>
+</div>
+<p class="status" id="g2st" aria-live="polite"></p>
+</div>
+<button class="btn" data-reveal="g2ans">看答案</button>
+<div class="answer" id="g2ans"><b>翅膀往下最穩；攤平容易晃，甚至掉下來；單邊加重會歪向那一邊。</b>救回來的方法：另一邊也夾一支迴紋針，或把迴紋針往身體移。重點都在「重心有沒有在支點正下方」。</div>
+<aside class="note">先讓大家猜，再動手試，最後用模擬器確認。綠點是支點，紅點是重心，紅點越往下越穩。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 11 bigbird + game3 -->
+<section id="bigbird" class="dark" data-g="摺紙平衡鳥">
+<div class="in">
+<p class="eyebrow">小組挑戰・約 10 分鐘</p>
+<h2>鳥放大了，還站得住嗎？</h2>
+<div class="cards">
+<div class="card"><p class="num">3</p><h3>三人一隻大鳥</h3><p>每桌 6 人分兩隊。壓線手按尺壓線、摺紙手摺、平衡手調翼尖。</p></div>
+<div class="card"><p class="num">6</p><h3>6 分鐘做完</h3><p>西卡紙大紙條，先靠尺用麥克筆<b>蓋著筆蓋的筆尾</b>壓線，再沿線摺。</p></div>
+<div class="card"><p class="num">10</p><h3>撐 10 秒</h3><p>大鳥站在筆尖或手指上撐 10 秒。進階：一人兩手各撐一隻大鳥。</p></div>
+</div>
+<p style="color:#E9DCC8;font-size:.85em">每桌材料：A3 西卡紙 1 張（裁成 4 條 7.4 × 42 公分）、尺 2 把、丙烯麥克筆。<b style="color:var(--peach)">挑戰完再上色</b>，畫完再測一次！</p>
+<div class="ctl"><button class="btn" id="mk6">開始 6 分鐘製作倒數</button></div>
+<div class="game" style="background:#3A2A1F;border-color:#5E4A3A">
+<div class="ctl" style="margin:0 0 12px">
+<b>小遊戲 3・大鳥挑戰計分板</b>
+<label>桌數 <select id="g3n"></select></label>
+<button class="btn ghost" id="g3clr" style="color:#F6F0E6">清除紀錄</button>
+</div>
+<div class="board" id="g3board"></div>
+</div>
+<div class="tips" style="background:#3A2A1F"><b>想一想：</b>形狀一樣、只是放大，還站得住嗎？</div>
+<button class="btn" data-reveal="bbans">看答案</button>
+<div class="answer" id="bbans" style="background:#3A2A1F">
+<b>一樣站得住。</b>形狀等比例放大，重心也跟著等比例移動，還是在支點下方。拉拉看：
+<div class="ctl"><label>放大倍數 <input type="range" id="g3s" min="100" max="160" value="140"> <span id="g3sv">1.4 倍</span></label></div>
+<svg id="g3svg" viewBox="0 0 700 300" aria-label="小鳥和放大後的大鳥，重心都在支點下方"></svg>
+</div>
+<aside class="note">開始前先問：放大還站得住嗎？示範壓線一次：用筆蓋那端靠尺用力劃，不要用筆尖，筆尖會留顏料、摺了容易裂。按「開始撐 10 秒」計時，掉了就按「掉了」。先不要在大鳥上畫圖，顏料畫不平均會讓大鳥歪一邊。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 12 why -->
+<section id="why" data-g="摺紙平衡鳥">
+<div class="in"><div class="row">
+<div style="display:flex;flex-direction:column;gap:20px">
+<p class="eyebrow">為什麼不會掉</p>
+<p class="statement" style="color:var(--ink)">重心在支點<span style="color:var(--red)">下方</span>，<br>就站得穩</p>
+<p class="lead">鳥嘴尖端是支點。翅膀往下伸，把整隻鳥的重心拉到支點下面，推一下，牠晃一晃又回到原位。</p>
+</div>
+<svg viewBox="0 0 640 620" aria-label="平衡鳥示意圖：支點在鳥嘴尖端，重心在支點正下方" style="max-width:520px">
+<rect x="302" y="270" width="36" height="300" rx="6" fill="#C8955F"/>
+<ellipse cx="320" cy="582" rx="130" ry="26" fill="#D9AD77"/>
+<path d="M320 200 C240 212 150 240 60 300 L44 342 C134 300 236 276 310 266 Z" fill="#E0CBA8"/>
+<path d="M320 200 C400 212 490 240 580 300 L596 342 C506 300 404 276 330 266 Z" fill="#E0CBA8"/>
+<ellipse cx="44" cy="388" rx="26" ry="44" fill="#A9763F"/>
+<ellipse cx="596" cy="388" rx="26" ry="44" fill="#A9763F"/>
+<circle cx="320" cy="172" r="42" fill="#EADBC2"/>
+<path d="M302 200 L320 262 L338 200 Z" fill="#E3A33B"/>
+<line x1="320" y1="266" x2="320" y2="380" stroke="#8a7462" stroke-width="5" stroke-dasharray="14 10"/>
+<circle cx="320" cy="264" r="16" fill="#4FB286" stroke="#2B1D14" stroke-width="5"/>
+<circle cx="320" cy="388" r="18" fill="#E9704F" stroke="#2B1D14" stroke-width="5"/>
+<text x="360" y="272" font-size="32" font-weight="900" fill="#1E7A55">支點</text>
+<text x="360" y="400" font-size="32" font-weight="900" fill="#B8402C">重心</text>
+<text x="0" y="470" font-size="24" fill="#8a7462">翅膀配重</text>
+</svg>
+</div>
+<aside class="note">用剛剛的實驗結果說明：翅膀往下最穩；攤平時重心接近支點高度，容易晃；單邊加重，重心偏到一邊。接著說：等一下的木頭老鷹，翅膀下面有一片可以轉動的羽毛，就是用來調重心的。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 13 parts -->
+<section id="parts" class="wood" data-g="雷切老鷹">
+<div class="in">
+<p class="eyebrow">進階・雷切老鷹平衡鳥</p>
+<h2>先認識零件，小心拆下來</h2>
+<div class="cards">
+<div class="card"><p class="num">3 mm</p><h3>全部是木板</h3><p>雷射切割，靠卡榫插接，不用膠水和螺絲。</p></div>
+<div class="card"><p class="num">↗</p><h3>拆件小工具</h3><p>板上的箭頭形小片。細小的地方用箭頭尖端幫忙拆，零件才不會裂掉。</p></div>
+<div class="card"><p class="num">杯</p><h3>小零件先收好</h3><p>插銷、墊片很小，拆下來先放進杯子，不要掉到地上。</p></div>
+</div>
+<aside class="note">每人發一片雷切板。先示範拆件小工具怎麼用，特別是羽毛尖端、缺口這些細的地方。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 14 color -->
+<section id="color" class="dark" data-g="雷切老鷹">
+<div class="in"><div class="row">
+<div style="display:flex;flex-direction:column;gap:20px">
+<p class="eyebrow">進階・上色</p>
+<h2>畫出只屬於你的老鷹</h2>
+<p class="lead">老鷹、彩虹、火焰、你最喜歡的顏色都可以。<br>先畫身體和翅膀，再組裝。</p>
+<p style="color:#E9DCC8">畫不完沒關係，可以帶回家繼續畫。</p>
+</div>
+<img class="photo" src="img/eagle-painted.jpg" alt="彩繪後的老鷹平衡鳥範例" style="max-width:560px;aspect-ratio:1">
+</div>
+<aside class="note">用丙烯麥克筆上色。提醒：顏料有重量，畫完後左右重量可能不一樣，等一下調平衡會用到。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 15 build -->
+<section id="build" data-g="雷切老鷹">
+<div class="in">
+<p class="eyebrow">進階・組裝</p>
+<h2>六個步驟，組好你的老鷹</h2>
+<div class="row" style="align-items:flex-start">
+<div class="steps" style="flex:3 1 480px">
+<figure><img src="img/step1.jpg" alt="疊好底座"><figcaption><span>1</span>疊好底座</figcaption></figure>
+<figure><img src="img/step2.jpg" alt="立起支柱"><figcaption><span>2</span>立起支柱</figcaption></figure>
+<figure><img src="img/step3.jpg" alt="裝上老鷹頭"><figcaption><span>3</span>裝上老鷹頭</figcaption></figure>
+<figure><img src="img/step4.jpg" alt="裝上羽毛配重"><figcaption><span>4</span>裝上羽毛</figcaption></figure>
+<figure><img src="img/step5.jpg" alt="插銷固定"><figcaption><span>5</span>插銷固定</figcaption></figure>
+<figure><img src="img/step6.jpg" alt="放上支柱"><figcaption><span>6</span>放上支柱</figcaption></figure>
+</div>
+<div class="qr"><a href="../eagle/assembly.html"><img src="img/qr-assembly.svg" alt="3D 組裝動畫網頁 QR code"></a><a href="../eagle/assembly.html">3D 組裝動畫 →</a></div>
+</div>
+<aside class="note">投影 3D 組裝網頁，每一步零件會沿著卡榫方向插進去。卡榫是緊配合，插不進去時先檢查方向，不要硬壓。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 16 tune -->
+<section id="tune" class="wood" data-g="雷切老鷹">
+<div class="in">
+<p class="eyebrow">進階・調平衡</p>
+<h2>鳥歪了？轉一轉羽毛</h2>
+<div class="row" style="align-items:stretch">
+<img class="photo" src="img/step6.jpg" alt="老鷹放在支柱頂端保持平衡" style="object-fit:contain;background:#F6F0E6;max-width:560px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="card"><h3>1　放上支柱看看</h3><p>上色後左右重量不一樣，鳥常常會歪。</p></div>
+<div class="card"><h3>2　轉動羽毛配重</h3><p>翅膀下的羽毛片可以轉，改變角度就是在移動重心。</p></div>
+<div class="card"><h3>3　推一下測試</h3><p>輕推一下，晃一晃又回到水平，就成功了。</p></div>
+</div>
+</div>
+<aside class="note">把紙鳥的原理接回來：紙鳥靠翅膀往下，木鳥靠可以轉動的羽毛配重。先調好的同學可以去 AR 挑戰。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 17 ar -->
+<section id="ar" class="dark" data-g="雷切老鷹">
+<div class="in"><div class="row">
+<div style="display:flex;flex-direction:column;gap:20px">
+<p class="eyebrow">最後挑戰・AR 平衡</p>
+<p class="statement">讓老鷹停在<br>你的<span>指尖</span>，<br>誰撐最久？</p>
+<p class="lead">伸出食指對著鏡頭，慢慢移動。動得太急，老鷹就會掉下來。第一次開啟請允許使用相機。</p>
+</div>
+<div class="qr"><a href="../eagle/ar.html?brand=zz"><img src="img/qr-ar.svg" alt="AR 平衡挑戰網頁 QR code"></a><a href="../eagle/ar.html?brand=zz">開始 AR 挑戰 →</a></div>
+</div>
+<aside class="note">學生用手機掃 QR，或用筆電、平板輪流挑戰。可以分組比賽：每組最久的人上台再比一次。AR 頁的合照模式很適合拍活動紀錄照。</aside>
+</div><span class="pg"></span></section>
+
+<!-- 18 thanks -->
+<section id="thanks" class="dark" data-g="結尾">
+<div class="in"><div class="row">
+<div style="display:flex;flex-direction:column;gap:20px">
+<p class="eyebrow">合照・收拾</p>
+<h1 style="font-size:clamp(40px,5vw,88px)">謝謝大家！</h1>
+<p class="lead">兩隻鳥都帶回家。回家打開這個網頁，還能再玩一次小遊戲、3D 組裝和 AR 挑戰。</p>
+<div style="display:flex;gap:16px;align-items:center"><img src="img/logo.png" alt="中正國中科技中心標誌" style="width:84px;height:84px;border-radius:16px;background:#fff"><p style="font-size:.85em;color:#E9DCC8">新北市立中正國民中學<br>自造教育及科技中心</p></div>
+</div>
+<div style="display:flex;gap:24px;flex-wrap:wrap;justify-content:center;flex:1 1 420px">
+<div class="qr"><img src="img/qr-lesson.svg" alt="本課程網頁 QR code"><p>回家再玩一次</p></div>
+<div class="qr"><a href="../"><img src="img/qr-home.svg" alt="平衡玩具網站首頁 QR code"></a><a href="../">平衡玩具網站</a></div>
+<div class="qr"><a href="https://www.facebook.com/makerccjhs/" target="_blank" rel="noopener"><img src="img/qr-fb.svg" alt="中心 Facebook 粉絲專頁 QR code"></a><a href="https://www.facebook.com/makerccjhs/" target="_blank" rel="noopener">中心 Facebook</a></div>
+</div>
+</div>
+<aside class="note">兩校或全班合照（拿著自己的老鷹和紙鳥），收拾桌面，回收沒用完的材料。可以在這裡揭曉「掃把切兩段哪段重」。</aside>
+</div><span class="pg"></span></section>
+</main>
+
+<footer class="site">設計：何政學／學思創客 XUESI MAKER　·　<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>　·　<a href="../">回平衡玩具網站</a></footer>
+
+<div id="timer" role="timer" aria-label="計時器">
+<span class="t" id="tT">05:00</span>
+<button data-m="3">3分</button><button data-m="6">6分</button><button data-m="10">10分</button>
+<button id="tGo">開始</button><button id="tRs">重設</button><button id="tX" aria-label="關閉">✕</button>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('bl-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bl-'+k,JSON.stringify(v))}catch(e){}}};
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+const secs=$$('main section');
+
+/* ---------- navigation, modes ---------- */
+secs.forEach((s,i)=>{const p=s.querySelector('.pg');if(p)p.textContent=(i+1)+' / '+secs.length});
+const toc=$('#toc');let lastG='';
+secs.forEach((s,i)=>{const g=s.dataset.g;if(g!==lastG){const d=document.createElement('div');d.className='g';d.textContent=g;toc.appendChild(d);lastG=g}
+ const a=document.createElement('a');a.href='#'+s.id;const h=s.querySelector('h1,h2,.statement');a.textContent=(i+1)+'. '+(h?h.textContent.replace(/\s+/g,''):s.id);a.onclick=()=>toc.classList.remove('open');toc.appendChild(a)});
+$('#bToc').onclick=e=>{e.stopPropagation();toc.classList.toggle('open')};
+document.addEventListener('click',e=>{if(!toc.contains(e.target))toc.classList.remove('open')});
+function setPresent(on){document.body.classList.toggle('present',on);$('#bPresent').setAttribute('aria-pressed',on);store.set('present',on)}
+function setNotes(on){document.body.classList.toggle('notes',on);$('#bNotes').setAttribute('aria-pressed',on);store.set('notes',on)}
+const qs=new URLSearchParams(location.search);
+setPresent(qs.get('mode')==='present'||(qs.get('mode')!=='self'&&store.get('present',false)));
+setNotes(store.get('notes',false));
+$('#bPresent').onclick=()=>{setPresent(!document.body.classList.contains('present'));cur().scrollIntoView()};
+$('#bNotes').onclick=()=>setNotes(!document.body.classList.contains('notes'));
+function cur(){let best=secs[0],bd=1e9;for(const s of secs){const d=Math.abs(s.getBoundingClientRect().top);if(d<bd){bd=d;best=s}}return best}
+function go(d){const i=secs.indexOf(cur());const t=secs[Math.max(0,Math.min(secs.length-1,i+d))];t.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('input,select,textarea'))return;
+ const k=e.key;
+ if(document.body.classList.contains('present')&&(k==='ArrowRight'||k==='PageDown'||k===' '||k==='ArrowDown')){e.preventDefault();go(1)}
+ else if(document.body.classList.contains('present')&&(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp')){e.preventDefault();go(-1)}
+ else if(k==='f'||k==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()}
+ else if(k==='n'||k==='N')setNotes(!document.body.classList.contains('notes'));
+ else if(k==='t'||k==='T')timer.toggle();
+});
+const prog=$('#prog');
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.width=(m>0?scrollY/m*100:0)+'%'},{passive:true});
+
+/* offline：sw.js 放在 balance-toys 根目錄，一次存好課程＋摺紙＋組裝＋AR */
+const net=$('#net');const GN={lesson:'課程',paper:'摺紙動畫',assembly:'3D 組裝',ar:'AR 挑戰'};
+let lastSt=null;
+function netSet(t,c,tip){net.textContent=t;net.className='net'+(c?' '+c:'');if(tip)net.title=tip}
+function ask(){navigator.serviceWorker.ready.then(r=>{(navigator.serviceWorker.controller||r.active)?.postMessage('status')})}
+function showSt(st){lastSt=st;const g=Object.keys(GN);const ok=g.every(k=>st.have[k]===st.total[k]);
+ const tip=g.map(k=>GN[k]+(st.have[k]===st.total[k]?' ✓':' '+st.have[k]+'/'+st.total[k])).join('　');
+ if(!navigator.onLine)netSet(ok?'離線中・全部可用':'離線中・部分可用','off',tip);
+ else if(ok)netSet('✓ 可離線使用','ok',tip+'\n（摺紙、組裝、AR 都存好了）');
+ else netSet('離線資料未完成・點我補下載','',tip)}
+function netShow(){
+ if(location.protocol==='file:'){netSet('離線檔案版','ok','直接從電腦打開的檔案');return}
+ if(!('serviceWorker' in navigator)){netSet('此瀏覽器不支援離線','');return}
+ if(lastSt)showSt(lastSt);ask()}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+ navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};
+  if(d.type==='progress')netSet('下載離線資料 '+d.done+'/'+d.total+'…','','第一次會下載約 15 MB（含 AR 手勢辨識）');
+  if(d.type==='status')showSt(d)});
+ navigator.serviceWorker.register('../sw.js',{scope:'../'}).then(()=>netShow()).catch(()=>netSet('離線功能未啟用',''));
+ net.style.cursor='pointer';
+ net.onclick=()=>{if(navigator.onLine)navigator.serviceWorker.ready.then(r=>{(navigator.serviceWorker.controller||r.active)?.postMessage('fill');netSet('補下載中…','')})};
+}
+addEventListener('online',netShow);addEventListener('offline',netShow);netShow();
+
+/* reveal buttons */
+$$('[data-reveal]').forEach(b=>b.onclick=()=>{const a=document.getElementById(b.dataset.reveal);const on=!a.classList.contains('show');a.classList.toggle('show',on);b.textContent=on?'收起答案':(b.dataset.t||(b.dataset.t=b.textContent))});
+$$('[data-reveal]').forEach(b=>b.dataset.t=b.textContent);
+
+/* vote */
+let votes=store.get('votes',[0,0,0]);
+const vb=$$('#vote .chip');
+function drawVotes(){vb.forEach((b,i)=>b.querySelector('.n').textContent=votes[i])}
+vb.forEach((b,i)=>b.onclick=()=>{votes[i]++;store.set('votes',votes);drawVotes()});
+$('#voteReset').onclick=()=>{votes=[0,0,0];store.set('votes',votes);drawVotes()};drawVotes();
+
+/* ---------- timer ---------- */
+const timer=(()=>{const box=$('#timer'),T=$('#tT');let total=300,left=300,run=false,last=0,raf=0;
+ function show(){const s=Math.max(0,Math.ceil(left));T.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');box.classList.toggle('done',left<=0);$('#tGo').textContent=run?'暫停':'開始'}
+ function tick(t){if(!run)return;left-=(t-last)/1000;last=t;if(left<=0){left=0;run=false;beep()}show();if(run)raf=requestAnimationFrame(tick)}
+ function start(){if(left<=0)left=total;run=true;last=performance.now();raf=requestAnimationFrame(tick);show()}
+ function set(m){total=left=m*60;run=false;show()}
+ $$('#timer [data-m]').forEach(b=>b.onclick=()=>set(+b.dataset.m));
+ $('#tGo').onclick=()=>{if(run){run=false;show()}else start()};
+ $('#tRs').onclick=()=>{left=total;run=false;show()};
+ $('#tX').onclick=()=>box.classList.remove('open');
+ show();
+ return{toggle(){box.classList.toggle('open')},startMin(m){box.classList.add('open');set(m);start()}}})();
+$('#bTimer').onclick=()=>timer.toggle();
+$('#mk6').onclick=()=>timer.startMin(6);
+let actx;function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,actx.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d+.3);o.connect(g).connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.3)})}catch(e){}}
+
+/* ---------- game 1: two-finger centre of mass ---------- */
+(()=>{
+ const svg=$('#g1svg');const X0=60,W=880,Y=130;
+ const OBJ={
+  pencil:{name:'鉛筆',segs:[[0,1,1]],draw(g){el('rect',{x:X0,y:Y-12,width:W*.93,height:24,rx:4,fill:'#E3A33B',stroke:'#2B1D14','stroke-width':3},g);el('path',{d:`M${X0+W*.93} ${Y-12} L${X0+W} ${Y} L${X0+W*.93} ${Y+12}Z`,fill:'#EADBC2',stroke:'#2B1D14','stroke-width':3},g);el('rect',{x:X0-4,y:Y-12,width:28,height:24,rx:4,fill:'#E9A07F',stroke:'#2B1D14','stroke-width':3},g)}},
+  pen:{name:'有蓋的筆',segs:[[0,.84,1],[.72,1,2.6]],draw(g){el('rect',{x:X0,y:Y-11,width:W*.84,height:22,rx:8,fill:'#5B8DD6',stroke:'#2B1D14','stroke-width':3},g);el('rect',{x:X0+W*.70,y:Y-15,width:W*.30,height:30,rx:10,fill:'#2E4F8F',stroke:'#2B1D14','stroke-width':3},g);el('rect',{x:X0+W*.74,y:Y-24,width:W*.18,height:9,rx:4,fill:'#2E4F8F',stroke:'#2B1D14','stroke-width':3},g)}},
+  ruler:{name:'尺＋橡皮擦',segs:[[0,1,1],[.84,1,6]],draw(g){el('rect',{x:X0,y:Y-9,width:W,height:18,rx:3,fill:'#F2E6A8',stroke:'#2B1D14','stroke-width':3},g);for(let i=1;i<30;i++)el('line',{x1:X0+i*W/30,y1:Y-9,x2:X0+i*W/30,y2:Y-(i%5?2:-2),stroke:'#2B1D14','stroke-width':2},g);el('rect',{x:X0+W*.84,y:Y-34,width:W*.16,height:26,rx:6,fill:'#E9A07F',stroke:'#2B1D14','stroke-width':3},g)}},
+  broom:{name:'掃把',segs:[[0,.62,1],[.6,1,4.6]],draw(g){el('rect',{x:X0,y:Y-9,width:W*.62,height:18,rx:9,fill:'#C8955F',stroke:'#2B1D14','stroke-width':3},g);el('path',{d:`M${X0+W*.6} ${Y-16} L${X0+W} ${Y-46} L${X0+W} ${Y+44} L${X0+W*.6} ${Y+14}Z`,fill:'#E3A33B',stroke:'#2B1D14','stroke-width':3,'stroke-linejoin':'round'},g);for(let i=1;i<5;i++){const x=X0+W*(.6+.08*i);el('line',{x1:x,y1:Y-16-i*6,x2:x+8,y2:Y+14+i*6,stroke:'#2B1D14','stroke-width':2},g)}}}
+ };
+ for(const k in OBJ){const s=OBJ[k].segs;let m=0,mx=0;for(const[a,b,d]of s){const mm=(b-a)*d;m+=mm;mx+=mm*(a+b)/2}OBJ[k].c=mx/m}
+ let key='pencil',L,R,moving,guess=null,run=false,done=false,raf;
+ const MS=.6,MK=.42,V=.0028;
+ function reset(){L=.04;R=.96;moving=null;run=false;done=false;$('#g1go').disabled=false;$('#g1st').textContent='';$('#g1st').className='status';draw()}
+ function loads(){const c=OBJ[key].c;return[(R-c)/(R-L),(c-L)/(R-L)]}
+ function step(){const[nl,nr]=loads();
+  if(!moving)moving=nl<=nr?'L':'R';
+  if(moving==='L'&&MK*nl>=MS*nr)moving='R';else if(moving==='R'&&MK*nr>=MS*nl)moving='L';
+  if(moving==='L')L+=V;else R-=V;
+  if(R-L<.012){run=false;done=true;finish()}}
+ function finish(){const c=OBJ[key].c,mid=(L+R)/2;$('#g1go').disabled=true;$('#g1show').checked=true;
+  let t='手指在 '+Math.round(mid*100)+'% 的位置碰頭，就是重心！';
+  if(guess!=null){const e=Math.abs(guess-c);t+=e<.04?'　你猜中了 🎯':e<.1?'　你猜得很接近！':'　跟你猜的差了一段，再想想為什麼？'}
+  $('#g1st').textContent=t;$('#g1st').className='status good';draw()}
+ function loop(){for(let i=0;i<2&&run;i++)step();draw();if(run)raf=requestAnimationFrame(loop)}
+ function finger(x,act){const g=el('g',{},svg);const px=X0+x*W;
+  el('rect',{x:px-20,y:Y+16,width:40,height:150,rx:20,fill:'#E9C9A8',stroke:act?'#B8402C':'#2B1D14','stroke-width':act?6:4},g);
+  el('path',{d:`M${px-12} ${Y+34} Q${px} ${Y+24} ${px+12} ${Y+34}`,fill:'none',stroke:'#2B1D14','stroke-width':3},g);
+  if(run||done){el('text',{x:px,y:Y+200,'text-anchor':'middle','font-size':24,'font-weight':900,fill:act?'#B8402C':'#1E7A55'},g).textContent=done?'':act?'滑動中':'停住'}}
+ function draw(){svg.innerHTML='';
+  el('rect',{x:0,y:0,width:1000,height:300,fill:'transparent'},svg);
+  el('line',{x1:X0+W/2,y1:Y+40,x2:X0+W/2,y2:Y+70,stroke:'#8a7462','stroke-width':3},svg);
+  el('text',{x:X0+W/2,y:Y+95,'text-anchor':'middle','font-size':20,fill:'#8a7462'},svg).textContent='正中間';
+  const g=el('g',{},svg);OBJ[key].draw(g);
+  if(guess!=null){const gx=X0+guess*W;el('line',{x1:gx,y1:Y-80,x2:gx,y2:Y-20,stroke:'#5B8DD6','stroke-width':4},svg);el('path',{d:`M${gx} ${Y-80} L${gx+34} ${Y-70} L${gx} ${Y-60}Z`,fill:'#5B8DD6'},svg);el('text',{x:gx+40,y:Y-62,'font-size':20,fill:'#5B8DD6','font-weight':700},svg).textContent='我猜'}
+  if($('#g1show').checked){const cx=X0+OBJ[key].c*W;el('circle',{cx,cy:Y,r:12,fill:'#B8402C',stroke:'#fff','stroke-width':4},svg);el('text',{x:cx,y:Y-30,'text-anchor':'middle','font-size':22,'font-weight':900,fill:'#B8402C'},svg).textContent='重心'}
+  finger(L,run&&moving==='L');finger(R,run&&moving==='R');
+  const[nl,nr]=loads();$('#g1L').style.width=nl*100+'%';$('#g1R').style.width=nr*100+'%';$('#g1Lt').textContent=Math.round(nl*100)+'%';$('#g1Rt').textContent=Math.round(nr*100)+'%'}
+ svg.addEventListener('pointerdown',e=>{if(run)return;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());const x=(q.x-X0)/W;if(x<0||x>1)return;guess=x;if(done){$('#g1show').checked=false;reset()}else draw()});
+ $$('#g1obj .chip').forEach(b=>b.onclick=()=>{$$('#g1obj .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));key=b.dataset.o;guess=null;$('#g1show').checked=false;cancelAnimationFrame(raf);reset()});
+ $('#g1go').onclick=()=>{if(done)return;run=true;$('#g1st').textContent=guess==null?'（沒插旗也可以，下次先猜猜看）':'';$('#g1st').className='status';loop()};
+ $('#g1reset').onclick=()=>{cancelAnimationFrame(raf);guess=null;$('#g1show').checked=false;reset()};
+ $('#g1show').onchange=draw;
+ reset();
+})();
+
+/* ---------- paper bird model (shared by game 2 & 3) ---------- */
+// body frame in cm, pivot (beak tip) at origin, y up. masses in g.
+function birdParts(alphaDeg,clipL,clipR){
+ const a=alphaDeg*Math.PI/180,S=.6,Lw=12;
+ const tip=s=>[s*(0.5+Lw*Math.cos(a)),S-Lw*Math.sin(a)];
+ const mid=s=>[s*(0.5+Lw/2*Math.cos(a)),S-Lw/2*Math.sin(a)];
+ const pts=[[0.25,[0,1.6]],[0.3,mid(-1)],[0.3,mid(1)],[0.2,tip(-1)],[0.2,tip(1)],[0.45*clipL,tip(-1)],[0.45*clipR,tip(1)]];
+ let M=0,cx=0,cy=0,I=0;for(const[m,[x,y]]of pts){M+=m;cx+=m*x;cy+=m*y;I+=m*(x*x+y*y)}
+ return{M,cx:cx/M,cy:cy/M,I,tipL:tip(-1),tipR:tip(1),S}}
+
+/* ---------- game 2: wing experiment ---------- */
+(()=>{
+ const svg=$('#g2svg'),PX=300,PY=150,K=17;
+ let a=40,cl=0,cr=0,phi=0,om=0,fell=false,raf,lastT=0,p;
+ function upd(){p=birdParts(a,cl,cr);$('#g2av').textContent=a+'°';$('#g2lv').textContent=cl;$('#g2rv').textContent=cr}
+ function restart(kick){upd();phi=kick||0;om=0;fell=false;status()}
+ function status(){const st=$('#g2st');const d=-p.cy;
+  if(fell){st.textContent='掉下去了！重心跑到支點上方，鳥會翻過去。按「推一下」重來。';st.className='status bad';return}
+  if(d<=0){st.textContent='重心在支點上方 '+(-d).toFixed(1)+' 公分 → 站不住';st.className='status bad'}
+  else if(d<1){st.textContent='重心只比支點低 '+d.toFixed(1)+' 公分 → 很容易晃';st.className='status'}
+  else{st.textContent='重心在支點下方 '+d.toFixed(1)+' 公分 → 很穩'+(Math.abs(p.cx)>.05?'，但會歪向'+(p.cx>0?'右':'左')+'邊':'');st.className='status good'}}
+ function rot([x,y]){const c=Math.cos(phi),s=Math.sin(phi);return[PX+(x*c-y*s)*K,PY-(x*s+y*c)*K]}
+ function draw(){svg.innerHTML='';
+  el('rect',{x:PX-14,y:PY+4,width:28,height:240,rx:14,fill:'#E9C9A8',stroke:'#2B1D14','stroke-width':4},svg);
+  el('text',{x:PX+24,y:PY+230,'font-size':18,fill:'#8a7462'},svg).textContent='手指';
+  const wing=t=>{const r=rot([Math.sign(t[0])*.5,p.S]),q=rot(t);el('line',{x1:r[0],y1:r[1],x2:q[0],y2:q[1],stroke:'#2B1D14','stroke-width':16,'stroke-linecap':'round'},svg);el('line',{x1:r[0],y1:r[1],x2:q[0],y2:q[1],stroke:'#F6F0E6','stroke-width':10,'stroke-linecap':'round'},svg);el('circle',{cx:q[0],cy:q[1],r:12,fill:'#A9763F',stroke:'#2B1D14','stroke-width':3},svg)};
+  wing(p.tipL);wing(p.tipR);
+  const clip=(t,n,side)=>{for(let i=0;i<n;i++){const q=rot([t[0]-side*(0.9+i*0.9),t[1]+0.5]);el('rect',{x:q[0]-10,y:q[1]-6,width:20,height:12,rx:6,fill:'none',stroke:'#B8402C','stroke-width':4},svg)}};
+  clip(p.tipL,cl,-1);clip(p.tipR,cr,1);
+  const h=rot([0,1.6]);el('circle',{cx:h[0],cy:h[1],r:22,fill:'#F6F0E6',stroke:'#2B1D14','stroke-width':4},svg);
+  const b1=rot([-.45,.7]),b2=rot([.45,.7]),b3=rot([0,0]);el('path',{d:`M${b1[0]} ${b1[1]} L${b3[0]} ${b3[1]} L${b2[0]} ${b2[1]}Z`,fill:'#E3A33B',stroke:'#2B1D14','stroke-width':3},svg);
+  const c=rot([p.cx,p.cy]);
+  el('line',{x1:PX,y1:PY,x2:PX,y2:PY+150,stroke:'#8a7462','stroke-width':2,'stroke-dasharray':'8 8'},svg);
+  el('circle',{cx:PX,cy:PY,r:9,fill:'#4FB286',stroke:'#2B1D14','stroke-width':3},svg);
+  el('circle',{cx:c[0],cy:c[1],r:11,fill:'#E9704F',stroke:'#2B1D14','stroke-width':3},svg);
+  el('text',{x:c[0]+16,y:c[1]+8,'font-size':20,'font-weight':900,fill:'#B8402C'},svg).textContent='重心';
+  el('text',{x:PX+16,y:PY-8,'font-size':20,'font-weight':900,fill:'#1E7A55'},svg).textContent='支點'}
+ function loop(t){const dt=Math.min(.03,(t-lastT)/1000||.016);lastT=t;
+  if(!fell){for(let i=0;i<4;i++){const h=dt/4,c=Math.cos(phi),s=Math.sin(phi);const xr=p.cx*c-p.cy*s;const tau=-p.M*981*xr;om+=(tau/p.I-1.2*om)*h;phi+=om*h}
+   if(Math.abs(phi)>1.3){fell=true;status()}}
+  draw();raf=requestAnimationFrame(loop)}
+ $('#g2a').oninput=e=>{a=+e.target.value;restart(.02)};
+ $('#g2l').oninput=e=>{cl=+e.target.value;restart(0)};
+ $('#g2r').oninput=e=>{cr=+e.target.value;restart(0)};
+ $('#g2push').onclick=()=>{if(fell)restart(.02);else om+=2.2};
+ $$('#g2pre .chip').forEach(b=>b.onclick=()=>{$$('#g2pre .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));const v={down:[40,0,0],flat:[0,0,0],clip:[40,0,1]}[b.dataset.p];[a,cl,cr]=v;$('#g2a').value=a;$('#g2l').value=cl;$('#g2r').value=cr;restart(.02)});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lastT=performance.now();raf=requestAnimationFrame(loop)}else cancelAnimationFrame(raf)}));
+ restart(0);draw();io.observe(svg);
+})();
+
+/* ---------- game 3: big bird board + scale demo ---------- */
+(()=>{
+ const sel=$('#g3n');for(let i=1;i<=8;i++){const o=document.createElement('option');o.value=i;o.textContent=i;sel.appendChild(o)}
+ let n=store.get('tables',4),rec=store.get('rec',{});sel.value=n;
+ const timers={};
+ function build(){const b=$('#g3board');b.innerHTML='';
+  for(let t=1;t<=n;t++)for(const tm of['A','B']){const id=t+tm;const r=rec[id]||{ok:0,best:0};
+   const d=document.createElement('div');d.className='team'+(r.ok?' ok':'');d.id='tm'+id;
+   d.innerHTML=`<b>第 ${t} 桌・${tm} 隊</b><span class="big">${r.ok?'✓':'10.0'}</span><span class="rec">${r.ok?'成功撐過 10 秒！':r.best?'最久 '+r.best.toFixed(1)+' 秒':'還沒挑戰'}</span><div class="b2"><button class="btn" data-a="go">開始撐 10 秒</button><button class="btn ghost" data-a="drop">掉了</button></div>`;
+   d.querySelector('[data-a=go]').onclick=()=>startT(id,d);d.querySelector('[data-a=drop]').onclick=()=>stopT(id,d,false);b.appendChild(d)}}
+ function startT(id,d){if(timers[id])return;const t0=performance.now();d.className='team run';
+  const tick=()=>{const s=(performance.now()-t0)/1000;d.querySelector('.big').textContent=Math.max(0,10-s).toFixed(1);if(s>=10){stopT(id,d,true);return}timers[id]=requestAnimationFrame(tick)};
+  timers[id]=requestAnimationFrame(tick);d.dataset.t0=t0}
+ function stopT(id,d,ok){if(!timers[id])return;cancelAnimationFrame(timers[id]);delete timers[id];const s=Math.min(10,(performance.now()-d.dataset.t0)/1000);
+  const r=rec[id]||{ok:0,best:0};if(ok){r.ok=1;r.best=10;beep()}else r.best=Math.max(r.best,s);rec[id]=r;store.set('rec',rec);build()}
+ sel.onchange=()=>{n=+sel.value;store.set('tables',n);build()};
+ $('#g3clr').onclick=()=>{rec={};store.set('rec',rec);build()};
+ build();
+ // scale demo
+ const svg=$('#g3svg');
+ function bird(cx,py,k,label){const p=birdParts(40,0,0);const T=([x,y])=>[cx+x*k,py-y*k];
+  el('rect',{x:cx-8,y:py+3,width:16,height:300-py,rx:8,fill:'#E9C9A8'},svg);
+  for(const t of[p.tipL,p.tipR]){const r=T([Math.sign(t[0])*.5,p.S]),q=T(t);el('line',{x1:r[0],y1:r[1],x2:q[0],y2:q[1],stroke:'#EADBC2','stroke-width':k*.55,'stroke-linecap':'round'},svg)}
+  const h=T([0,1.6]);el('circle',{cx:h[0],cy:h[1],r:k*1.1,fill:'#EADBC2'},svg);
+  const c=T([p.cx,p.cy]);el('line',{x1:cx,y1:py,x2:c[0],y2:c[1],stroke:'#F2A58C','stroke-width':3,'stroke-dasharray':'6 6'},svg);
+  el('circle',{cx,cy:py,r:7,fill:'#4FB286'},svg);el('circle',{cx:c[0],cy:c[1],r:8,fill:'#E9704F'},svg);
+  el('text',{x:cx,y:22,'text-anchor':'middle','font-size':20,'font-weight':900,fill:'#F6F0E6'},svg).textContent=label;
+  el('text',{x:c[0]+14,y:c[1]+6,'font-size':17,fill:'#F2A58C'},svg).textContent='低 '+(-p.cy*k/9).toFixed(1)+' 公分'}
+ function drawS(){const s=$('#g3s').value/100;$('#g3sv').textContent=s.toFixed(1)+' 倍';svg.innerHTML='';bird(180,90,9,'A4 小鳥');bird(520,90,9*s,'放大 '+s.toFixed(1)+' 倍')}
+ $('#g3s').oninput=drawS;drawS();
+})();
+})();
+</script>
+</body>
+</html>
