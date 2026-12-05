@@ -6,7 +6,7 @@ const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/';
 const THREE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 const GROUPS = {
   lesson: ['lesson/', 'lesson/index.html', 'lesson/manifest.webmanifest',
-    'lesson/img/logo.png', 'lesson/img/eagle-painted.jpg',
+    'lesson/img/logo.png', 'lesson/img/eagle-painted.jpg', 'lesson/img/partner.jpg',
     'lesson/img/step1.jpg', 'lesson/img/step2.jpg', 'lesson/img/step3.jpg', 'lesson/img/step4.jpg', 'lesson/img/step5.jpg', 'lesson/img/step6.jpg',
     'lesson/img/qr-paper.svg', 'lesson/img/qr-assembly.svg', 'lesson/img/qr-ar.svg', 'lesson/img/qr-home.svg', 'lesson/img/qr-lesson.svg', 'lesson/img/qr-fb.svg'],
   paper: ['paper-bird/', 'paper-bird/index.html', THREE],
