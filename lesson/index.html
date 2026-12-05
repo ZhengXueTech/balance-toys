@@ -117,6 +117,14 @@ body.notes .note{display:block}
 .team .rec{font-size:.75em;color:var(--soft)}
 .team .b2{display:flex;gap:6px;flex-wrap:wrap}
 .team .btn{padding:6px 14px;font-size:.8em}
+/* embedded pages */
+#emb{position:fixed;inset:0;z-index:40;background:var(--dark);display:none;flex-direction:column}
+#emb.open{display:flex}
+#emb .eb{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--dark);color:#F6F0E6;font-size:16px}
+#emb .eb b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#emb .eb button,#emb .eb a{background:var(--peach);color:#2B1D14;border:none;border-radius:999px;padding:7px 16px;font-weight:900;cursor:pointer;text-decoration:none;font-size:15px;white-space:nowrap}
+#emb .eb a{background:transparent;color:#F6F0E6;border:1.5px solid #6b5544;font-weight:700}
+#emb iframe{flex:1;width:100%;border:0;background:#fff}
 /* timer */
 #timer{position:fixed;right:14px;bottom:14px;z-index:25;background:var(--dark);color:#F6F0E6;border-radius:20px;padding:10px 14px;display:none;align-items:center;gap:8px;box-shadow:0 10px 30px #0005;font-size:15px}
 #timer.open{display:flex}
@@ -323,7 +331,7 @@ body.present .pg{display:block}
 <div class="card"><h3>材料</h3><p>A4 沿長邊裁成 4 條，每人 1 條（約 5.2 × 29.7 公分）；尺 1 把壓摺痕。</p></div>
 <div class="card"><h3>規則</h3><p>不用剪刀、不用膠水，全部用摺的。約 7 分鐘摺完，接著做小實驗。</p></div>
 </div>
-<div class="qr"><a href="../paper-bird/"><img src="img/qr-paper.svg" alt="摺紙平衡鳥步驟動畫網頁 QR code"></a><a href="../paper-bird/">看摺法動畫 →</a><p class="credit">可以一步一步慢慢播</p></div>
+<div class="qr"><a href="../paper-bird/" data-embed="摺紙平衡鳥・步驟動畫"><img src="img/qr-paper.svg" alt="摺紙平衡鳥步驟動畫網頁 QR code"></a><a href="../paper-bird/" data-embed="摺紙平衡鳥・步驟動畫">看摺法動畫 →</a><p class="credit">可以一步一步慢慢播</p></div>
 </div>
 <p class="credit">摺法參考：樹林文林公共托育中心暨親子館分享的影片。</p>
 <aside class="note">投影步驟動畫網頁，老師在台上同步摺，每一步等大家跟上再下一步。</aside>
@@ -467,7 +475,7 @@ body.present .pg{display:block}
 <figure><img src="img/step5.jpg" alt="插銷固定"><figcaption><span>5</span>插銷固定</figcaption></figure>
 <figure><img src="img/step6.jpg" alt="放上支柱"><figcaption><span>6</span>放上支柱</figcaption></figure>
 </div>
-<div class="qr"><a href="../eagle/assembly.html"><img src="img/qr-assembly.svg" alt="3D 組裝動畫網頁 QR code"></a><a href="../eagle/assembly.html">3D 組裝動畫 →</a></div>
+<div class="qr"><a href="../eagle/assembly.html" data-embed="老鷹平衡鳥・3D 組裝"><img src="img/qr-assembly.svg" alt="3D 組裝動畫網頁 QR code"></a><a href="../eagle/assembly.html" data-embed="老鷹平衡鳥・3D 組裝">3D 組裝動畫 →</a></div>
 </div>
 <aside class="note">投影 3D 組裝網頁，每一步零件會沿著卡榫方向插進去。卡榫是緊配合，插不進去時先檢查方向，不要硬壓。</aside>
 </div><span class="pg"></span></section>
@@ -496,7 +504,7 @@ body.present .pg{display:block}
 <p class="statement">讓老鷹停在<br>你的<span>指尖</span>，<br>誰撐最久？</p>
 <p class="lead">伸出食指對著鏡頭，慢慢移動。動得太急，老鷹就會掉下來。第一次開啟請允許使用相機。</p>
 </div>
-<div class="qr"><a href="../eagle/ar.html?brand=zz"><img src="img/qr-ar.svg" alt="AR 平衡挑戰網頁 QR code"></a><a href="../eagle/ar.html?brand=zz">開始 AR 挑戰 →</a></div>
+<div class="qr"><a href="../eagle/ar.html?brand=zz" data-embed="AR 平衡挑戰"><img src="img/qr-ar.svg" alt="AR 平衡挑戰網頁 QR code"></a><a href="../eagle/ar.html?brand=zz" data-embed="AR 平衡挑戰">開始 AR 挑戰 →</a></div>
 </div>
 <aside class="note">學生用手機掃 QR，或用筆電、平板輪流挑戰。可以分組比賽：每組最久的人上台再比一次。AR 頁的合照模式很適合拍活動紀錄照。</aside>
 </div><span class="pg"></span></section>
@@ -522,6 +530,10 @@ body.present .pg{display:block}
 
 <footer class="site">設計：何政學／學思創客 XUESI MAKER　·　<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>　·　<a href="../">回平衡玩具網站</a></footer>
 
+<div id="emb" role="dialog" aria-modal="true" aria-label="課程內頁">
+<div class="eb"><button id="embX">← 回到課程</button><b id="embT"></b><a id="embN" target="_blank" rel="noopener">新分頁開啟</a></div>
+<iframe id="embF" title="課程內頁" allow="camera; microphone; fullscreen; clipboard-write" allowfullscreen></iframe>
+</div>
 <div id="timer" role="timer" aria-label="計時器">
 <span class="t" id="tT">05:00</span>
 <button data-m="3">3分</button><button data-m="6">6分</button><button data-m="10">10分</button>
@@ -553,6 +565,7 @@ $('#bNotes').onclick=()=>setNotes(!document.body.classList.contains('notes'));
 function cur(){let best=secs[0],bd=1e9;for(const s of secs){const d=Math.abs(s.getBoundingClientRect().top);if(d<bd){bd=d;best=s}}return best}
 function go(d){const i=secs.indexOf(cur());const t=secs[Math.max(0,Math.min(secs.length-1,i+d))];t.scrollIntoView({behavior:'smooth'})}
 document.addEventListener('keydown',e=>{
+ if(emb.classList.contains('open')){if(e.key==='Escape')closeEmb();return}
  if(e.target.closest('input,select,textarea'))return;
  const k=e.key;
  if(document.body.classList.contains('present')&&(k==='ArrowRight'||k==='PageDown'||k===' '||k==='ArrowDown')){e.preventDefault();go(1)}
@@ -587,6 +600,14 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
  net.onclick=()=>{if(navigator.onLine)navigator.serviceWorker.ready.then(r=>{(navigator.serviceWorker.controller||r.active)?.postMessage('fill');netSet('補下載中…','')})};
 }
 addEventListener('online',netShow);addEventListener('offline',netShow);netShow();
+
+/* embedded pages: open paper bird / assembly / AR inside the lesson, with a back button */
+const emb=$('#emb'),embF=$('#embF');let embBack=null;
+function openEmb(href,title){embBack=scrollY;$('#embT').textContent=title;$('#embN').href=href;embF.src=href;emb.classList.add('open');document.documentElement.style.overflow='hidden';$('#embX').focus()}
+function closeEmb(){emb.classList.remove('open');embF.src='about:blank';document.documentElement.style.overflow='';if(embBack!=null)scrollTo(0,embBack)}
+$$('a[data-embed]').forEach(a=>a.addEventListener('click',e=>{if(location.protocol==='file:'||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();openEmb(a.getAttribute('href'),a.dataset.embed)}));
+$('#embX').onclick=closeEmb;
+$('#embN').addEventListener('click',()=>setTimeout(closeEmb,100));
 
 /* reveal buttons */
 $$('[data-reveal]').forEach(b=>b.onclick=()=>{const a=document.getElementById(b.dataset.reveal);const on=!a.classList.contains('show');a.classList.toggle('show',on);b.textContent=on?'收起答案':(b.dataset.t||(b.dataset.t=b.textContent))});
